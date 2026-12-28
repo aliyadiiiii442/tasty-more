@@ -1,0 +1,19 @@
+{
+  "name": "Tasty & More | فندق ومطعم وكافيه",
+  "short_name": "Tasty & More",
+  "description": "فندق ومطعم وكافيه بالعملة السودانية",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4faf6",
+  "theme_color": "#064e3b",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
