@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -7,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Tasty & More">
-<title>Tasty &amp; More | فندق ومطعم وكافيه</title>
+<title>Tasty &amp; More | فندق ومطعم</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <style>
@@ -56,9 +57,9 @@ main{max-width:1180px;margin:auto;padding:24px 18px 40px}
 .hero-art{font-size:64px;background:#ffffff18;border:1px solid #c4cf3a66;border-radius:24px;padding:18px 24px}
 .pill{display:inline-block;background:#c4cf3a2b;color:var(--gold-bright);border:1px solid var(--gold-bright);padding:5px 12px;border-radius:99px;font-size:12px;font-weight:bold}
 
-.main-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:26px}
+.main-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:26px}
 .choice-card{
-  background:var(--white);border:2px solid var(--line);border-radius:22px;padding:28px 22px;cursor:pointer;
+  background:var(--white);border:2px solid var(--line);border-radius:22px;padding:30px 24px;cursor:pointer;
   transition:.2s;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden;
   box-shadow:0 8px 24px #064e3b10
 }
@@ -68,8 +69,8 @@ main{max-width:1180px;margin:auto;padding:24px 18px 40px}
   width:34px;height:34px;border-radius:50%;background:var(--gold-soft);border:1px solid var(--gold-green);
   color:var(--green);display:grid;place-items:center;font-weight:900;font-size:15px
 }
-.choice-icon{font-size:50px;margin:4px 0}
-.choice-card h2{margin:0;color:var(--green);font-size:23px}
+.choice-icon{font-size:54px;margin:4px 0}
+.choice-card h2{margin:0;color:var(--green);font-size:24px}
 .choice-card p{margin:0;color:var(--muted);line-height:1.7;font-size:14px}
 .choice-go{margin-top:auto;padding-top:10px;color:#6c7a10;font-weight:bold;font-size:14px}
 
@@ -91,39 +92,33 @@ main{max-width:1180px;margin:auto;padding:24px 18px 40px}
   background:var(--gold-soft);border:1px solid #dce59b;color:var(--green);
   padding:4px 10px;border-radius:99px;font-size:12px;font-weight:bold
 }
-.pic{
-  height:140px;border-radius:13px;background:linear-gradient(145deg,#e8f6ee,#f5f8de);
-  display:grid;place-items:center;font-size:48px;margin-bottom:12px;border:1px solid var(--line)
-}
 .card h3{margin:4px 0 6px;font-size:18px;color:var(--green)}
 .muted{color:var(--muted);font-size:13px;line-height:1.65}
 .price{color:#6a7810;font-weight:900;font-size:18px;margin:10px 0}
 .opts{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
-.chip{border:1px solid var(--line);background:var(--bg);color:var(--muted);border-radius:8px;padding:5px 10px;font-size:12px;cursor:pointer}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--muted);border-radius:8px;padding:6px 12px;font-size:13px;cursor:pointer;font-family:inherit}
 .chip.active{background:var(--gold-soft);border-color:var(--gold-green);color:var(--green);font-weight:bold}
 .card .btn{width:100%;margin-top:auto}
 
-.cafe-split{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:24px}
-.cafe-pick{
-  background:var(--white);border:2px solid var(--line);border-radius:20px;padding:24px;text-align:center;
-  cursor:pointer;transition:.18s
+.booking-panel{
+  background:var(--white);border:2px solid var(--gold-green);border-radius:22px;padding:26px;max-width:620px;
+  box-shadow:0 10px 28px #064e3b12;display:grid;gap:16px
 }
-.cafe-pick.active,.cafe-pick:hover{
-  border-color:var(--gold-green);background:linear-gradient(135deg,#ffffff,var(--gold-soft));transform:translateY(-2px)
+.field-group{display:grid;gap:8px}
+.field-group label{font-weight:bold;color:var(--green);font-size:15px}
+.counter-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.num-input{
+  width:110px;border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;
+  font-weight:bold;text-align:center;color:var(--green);background:var(--bg);outline:none
 }
-.cafe-pick .icon{font-size:46px;margin-bottom:8px}
-.cafe-pick h3{margin:0 0 6px;color:var(--green);font-size:21px}
-
-.cat-pills{display:flex;gap:8px;overflow:auto;padding:4px 0 18px}
-.cat-pill{
-  background:var(--white);border:1px solid var(--line);color:var(--muted);border-radius:99px;
-  padding:8px 16px;white-space:nowrap;cursor:pointer;font:inherit;font-size:14px
+.num-input:focus,.booking-panel select:focus,.booking-panel input:focus{border-color:var(--gold-green);background:var(--white)}
+.booking-panel select,.booking-panel input[type="date"],.booking-panel input[type="time"],.booking-panel input[type="text"],.booking-panel input[type="tel"]{
+  width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;font:inherit;outline:none;background:var(--bg);color:var(--ink)
 }
-.cat-pill.active,.cat-pill:hover{background:var(--green);border-color:var(--gold-green);color:#fff;font-weight:bold}
-.rest-group{margin-bottom:32px}
-.rest-group-title{
-  margin:0 0 14px;padding-bottom:8px;border-bottom:2px solid var(--gold-green);
-  color:var(--green);font-size:21px;display:flex;align-items:center;gap:8px
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.summary-banner{
+  background:var(--gold-soft);border:1px dashed var(--gold-green);border-radius:14px;padding:14px;
+  color:var(--green);font-size:14px;line-height:1.8
 }
 
 .empty{background:var(--white);border:1px dashed var(--gold-green);padding:32px;text-align:center;border-radius:16px;color:var(--muted)}
@@ -135,10 +130,10 @@ main{max-width:1180px;margin:auto;padding:24px 18px 40px}
 .qty button{padding:5px 11px}
 .total-box{font-size:20px;font-weight:900;color:var(--green);margin:18px 0}
 .checkout{background:var(--white);border:1px solid var(--gold-green);border-radius:18px;padding:20px;max-width:540px;display:grid;gap:11px}
-.checkout input,.checkout select,.checkout textarea{
+.checkout input,.checkout textarea{
   width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;font:inherit;outline:none;background:var(--bg);color:var(--ink)
 }
-.checkout input:focus,.checkout select:focus,.checkout textarea:focus{border-color:var(--gold-green);background:var(--white)}
+.checkout input:focus,.checkout textarea:focus{border-color:var(--gold-green);background:var(--white)}
 .toast{
   position:fixed;bottom:86px;left:50%;transform:translateX(-50%);background:var(--green);color:var(--gold-bright);font-weight:bold;
   padding:10px 18px;border-radius:99px;z-index:40;font-size:13px;border:1px solid var(--gold-bright);box-shadow:0 8px 24px #0004
@@ -155,6 +150,7 @@ footer{text-align:center;padding:26px 18px;color:var(--muted);border-top:1px sol
   .top{gap:10px}.logo{flex:1;font-size:17px}.search{order:3;flex-basis:100%}
   .hero{padding:24px;flex-direction:column-reverse;align-items:flex-start}
   .hero-art{font-size:48px;padding:14px 18px}
+  .two-col{grid-template-columns:1fr}
   .bottom-nav{display:flex}
 }
 </style>
@@ -164,10 +160,10 @@ footer{text-align:center;padding:26px 18px;color:var(--muted);border-top:1px sol
   <div class="top">
     <div class="logo" id="logoBtn">
       <span class="logo-badge">🏨</span>
-      <div><span>Tasty &amp; More</span><small id="brandSub">HOTEL • CAFÉ • RESTAURANT</small></div>
+      <div><span>Tasty &amp; More</span><small id="brandSub">HOTEL • RESTAURANT</small></div>
     </div>
     <form class="search" id="searchForm">
-      <input id="searchInput" placeholder="ابحث عن غرفة أو مشروب أو وجبة..." aria-label="Search">
+      <input id="searchInput" placeholder="ابحث عن غرفة أو حجز طاولة..." aria-label="Search">
       <button id="searchBtn" type="submit">بحث</button>
     </form>
     <div class="actions">
@@ -179,13 +175,13 @@ footer{text-align:center;padding:26px 18px;color:var(--muted);border-top:1px sol
 </header>
 
 <main>
-  <!-- الصفحة الرئيسية -->
+  <!-- الصفحة الرئيسية: خياران فقط -->
   <section id="homeView">
     <div class="hero">
       <div>
-        <span class="pill" id="heroBadge">فندق • كافيه • مطعم</span>
+        <span class="pill" id="heroBadge">فندق • مطعم</span>
         <h1 id="heroTitle">أهلاً بكم في <em>Tasty &amp; More</em></h1>
-        <p id="heroDesc">اختر القسم الذي يناسبك من الأقسام الثلاثة بالأسفل لاستعراض الغرف الفندقية، أو قائمة الكافيه، أو أطباق المطعم بالعملة السودانية.</p>
+        <p id="heroDesc">اختر بين قسم الفندق والغرف لاستعراض الأجنحة والأسعار بالعملة السودانية، أو قسم المطعم لحجز طاولتك بسهولة.</p>
       </div>
       <div class="hero-art">🌿</div>
     </div>
@@ -199,20 +195,12 @@ footer{text-align:center;padding:26px 18px;color:var(--muted);border-top:1px sol
         <div class="choice-go" id="c1Go">دخول إلى قسم الفندق ←</div>
       </div>
 
-      <div class="choice-card" id="openCafeCard">
-        <div class="choice-num">2</div>
-        <div class="choice-icon">☕</div>
-        <h2 id="c2Title">الكافيه</h2>
-        <p id="c2Desc">اختر بين قسم المشروبات الساخنة والباردة أو قسم الحلويات الطازجة.</p>
-        <div class="choice-go" id="c2Go">دخول إلى قسم الكافيه ←</div>
-      </div>
-
       <div class="choice-card" id="openRestCard">
-        <div class="choice-num">3</div>
+        <div class="choice-num">2</div>
         <div class="choice-icon">🍽️</div>
-        <h2 id="c3Title">المطعم</h2>
-        <p id="c3Desc">تصفّح الأصناف المتعددة المقسّمة بين المشويات والأطباق الرئيسية والمقبلات.</p>
-        <div class="choice-go" id="c3Go">دخول إلى قسم المطعم ←</div>
+        <h2 id="c2Title">المطعم</h2>
+        <p id="c2Desc">احجز طاولتك واختر عدد الأشخاص وعدد الطاولات ومكان الجلسة والموعد المناسب.</p>
+        <div class="choice-go" id="c2Go">حجز طاولة في المطعم ←</div>
       </div>
     </div>
   </section>
@@ -226,36 +214,53 @@ footer{text-align:center;padding:26px 18px;color:var(--muted);border-top:1px sol
     <div class="grid" id="hotelGrid"></div>
   </section>
 
-  <!-- صفحة الكافيه -->
-  <section id="cafeView" class="hidden">
-    <div class="page-bar">
-      <button class="btn" data-home>← الرئيسية</button>
-      <h2 id="cafePageTitle">الكافيه</h2>
-    </div>
-    <p class="muted" id="cafeHint" style="margin:0 0 14px"></p>
-    <div class="cafe-split">
-      <div class="cafe-pick" id="pickDrinks">
-        <div class="icon">☕</div>
-        <h3 id="pickDrinksTitle">المشروبات</h3>
-        <p class="muted" id="pickDrinksDesc">قهوة مختصة، شاي، وعصائر طازجة</p>
-      </div>
-      <div class="cafe-pick" id="pickDesserts">
-        <div class="icon">🍰</div>
-        <h3 id="pickDessertsTitle">الحلويات</h3>
-        <p class="muted" id="pickDessertsDesc">كيك، تشيز كيك، ومعجنات طازجة</p>
-      </div>
-    </div>
-    <div class="grid" id="cafeGrid"></div>
-  </section>
-
-  <!-- صفحة المطعم -->
+  <!-- صفحة المطعم: حجز طاولة -->
   <section id="restView" class="hidden">
     <div class="page-bar">
       <button class="btn" data-home>← الرئيسية</button>
-      <h2 id="restPageTitle">المطعم</h2>
+      <h2 id="restPageTitle">حجز طاولة في المطعم</h2>
     </div>
-    <div class="cat-pills" id="restPills"></div>
-    <div id="restSections"></div>
+
+    <form class="booking-panel" id="tableForm">
+      <div class="field-group">
+        <label id="lblPeople">👥 عدد الأشخاص</label>
+        <div class="counter-row">
+          <div class="opts" id="peopleChips"></div>
+          <input class="num-input" id="peopleInput" type="number" min="1" max="50" value="2">
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label id="lblTables">🪑 عدد الطاولات</label>
+        <div class="counter-row">
+          <div class="opts" id="tableChips"></div>
+          <input class="num-input" id="tablesInput" type="number" min="1" max="20" value="1">
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label for="seatingArea" id="lblSeating">🌿 مكان الجلسة</label>
+        <select id="seatingArea">
+          <option value="garden" id="optGarden">الجلسات الخارجية الخضراء</option>
+          <option value="indoor" id="optIndoor">الصالة الداخلية</option>
+        </select>
+      </div>
+
+      <div class="two-col">
+        <div class="field-group">
+          <label for="tableDate" id="lblDate">📅 التاريخ</label>
+          <input id="tableDate" type="date" required>
+        </div>
+        <div class="field-group">
+          <label for="tableTime" id="lblTime">⏰ الوقت</label>
+          <input id="tableTime" type="time" value="20:00" required>
+        </div>
+      </div>
+
+      <div class="summary-banner" id="tableSummary"></div>
+
+      <button type="submit" class="btn gold" id="bookTableBtn">إضافة حجز الطاولة إلى حجوزاتي ✓</button>
+    </form>
   </section>
 
   <!-- صفحة نتائج البحث -->
@@ -267,28 +272,22 @@ footer{text-align:center;padding:26px 18px;color:var(--muted);border-top:1px sol
     <div class="grid" id="searchGrid"></div>
   </section>
 
-  <!-- صفحة الطلبات والحجوزات -->
+  <!-- صفحة حجوزاتي -->
   <section id="cartView" class="hidden">
     <div class="page-bar">
       <button class="btn" id="backFromCart">← العودة</button>
-      <button class="btn hidden" id="clearCartBtn">إفراغ القائمة</button>
+      <button class="btn hidden" id="clearCartBtn">إفراغ الحجوزات</button>
     </div>
-    <h2 id="cartTitle" style="color:var(--green);margin-top:0">حجوزاتي وطلباتي</h2>
+    <h2 id="cartTitle" style="color:var(--green);margin-top:0">حجوزاتي</h2>
     <div id="cartItems"></div>
     <div class="total-box" id="cartTotal"></div>
 
     <form id="checkoutForm" class="checkout hidden">
-      <h3 id="checkoutTitle" style="margin:0;color:var(--green)">تأكيد الحجز / الطلب</h3>
+      <h3 id="checkoutTitle" style="margin:0;color:var(--green)">تأكيد الحجز</h3>
       <input id="custName" required placeholder="الاسم الكامل">
       <input id="custPhone" required type="tel" placeholder="رقم الهاتف">
-      <select id="serviceType">
-        <option value="hotel" id="optHotel">حجز فندق / خدمة الغرف</option>
-        <option value="dinein" id="optDine">داخل المطعم أو الكافيه</option>
-        <option value="delivery" id="optDeliv">توصيل خارجي</option>
-      </select>
-      <input id="custDate" type="date" aria-label="Date">
       <textarea id="custNotes" rows="2" placeholder="ملاحظات إضافية (اختياري)"></textarea>
-      <button type="submit" class="btn primary" id="submitOrderBtn">تأكيد الآن ✓</button>
+      <button type="submit" class="btn primary" id="submitOrderBtn">تأكيد الحجز الآن ✓</button>
     </form>
   </section>
 </main>
@@ -298,12 +297,11 @@ footer{text-align:center;padding:26px 18px;color:var(--muted);border-top:1px sol
 <nav class="bottom-nav" id="bottomNav">
   <button data-nav="home" class="active"><span>🏠</span><span id="navHome">الرئيسية</span></button>
   <button data-nav="hotel"><span>🏨</span><span id="navHotel">الفندق</span></button>
-  <button data-nav="cafe"><span>☕</span><span id="navCafe">الكافيه</span></button>
   <button data-nav="rest"><span>🍽️</span><span id="navRest">المطعم</span></button>
-  <button data-nav="cart"><span>🛎️</span><span id="navCart">طلباتي (<b id="navCartCount">0</b>)</span></button>
+  <button data-nav="cart"><span>🛎️</span><span id="navCart">حجوزاتي (<b id="navCartCount">0</b>)</span></button>
 </nav>
 
-<footer id="footerText">© 2026 Tasty &amp; More — فندق ومطعم وكافيه (العملة: الجنيه السوداني)</footer>
+<footer id="footerText">© 2026 Tasty &amp; More — فندق ومطعم (العملة: الجنيه السوداني)</footer>
 
 <script>
 function roomIllustration(variant){
@@ -341,56 +339,20 @@ const rooms = [
   { id:'rm4', img:'royal', ar:'الجناح الملكي الأخضر', en:'Royal Emerald Suite', shapeAr:'جناح بانورامي فاخر', shapeEn:'Luxury Panoramic Suite', roomsAr:'4 غرف (3 نوم + مجلس)', roomsEn:'4 Rooms (3 Beds + Hall)', bathsAr:'3 دورات مياه', bathsEn:'3 Bathrooms', descAr:'أرقى أجنحة الفندق بمساحة رحبة وإطلالة كاملة وضيافة VIP.', descEn:'Top luxury suite with full panoramic view and VIP hospitality.', price:260000 }
 ];
 
-const cafeItems = {
-  drinks: [
-    { id:'cd1', icon:'☕', ar:'إسبريسو ولاتيه ذهبي', en:'Golden Espresso Latte', descAr:'حبوب قهوة مختصة مع حليب طازج ورغوة ناعمة.', descEn:'Specialty espresso with fresh steamed milk.', price:4500, optsAr:['ساخن','مثلج'], optsEn:['Hot','Iced'] },
-    { id:'cd2', icon:'🍵', ar:'ماتشا خضراء بالحليب', en:'Green Matcha Latte', descAr:'شاي ماتشا فاخر مخفوق مع حليب بارد أو ساخن.', descEn:'Premium matcha whisked with hot or iced milk.', price:5200, optsAr:['ساخن','مثلج'], optsEn:['Hot','Iced'] },
-    { id:'cd3', icon:'🍹', ar:'عصير مانجو ونعناع طازج', en:'Fresh Mango & Mint Juice', descAr:'محضّر يوميًا من فاكهة طبيعية 100%.', descEn:'Freshly pressed 100% natural fruit juice.', price:3800, optsAr:['عادي','كبير'], optsEn:['Regular','Large'] },
-    { id:'cd4', icon:'🫖', ar:'شاي أخضر بالنعناع والهيل', en:'Green Tea with Mint & Cardamom', descAr:'توليفة دافئة ومنعشة على الطريقة السودانية.', descEn:'Warm refreshing blend with Sudanese cardamom notes.', price:2800, optsAr:['كوب','إبريق'], optsEn:['Cup','Pot'] }
-  ],
-  desserts: [
-    { id:'cs1', icon:'🍰', ar:'تشيز كيك الفستق الذهبي', en:'Golden Pistachio Cheesecake', descAr:'طبقة غنية بكريمة الفستق المحمص والعسل.', descEn:'Rich cheesecake topped with roasted pistachio cream.', price:6500, optsAr:['قطعة','قطعتان'], optsEn:['1 Slice','2 Slices'] },
-    { id:'cs2', icon:'🥐', ar:'كرواسان بالزبدة والشوكولاتة', en:'Butter Chocolate Croissant', descAr:'مخبوز طازج يوميًا بقشرة ذهبية مقرمشة.', descEn:'Freshly baked daily with crisp golden layers.', price:4200, optsAr:['سادة','بالشوكولاتة'], optsEn:['Plain','Chocolate'] },
-    { id:'cs3', icon:'🍮', ar:'كريم كراميل بالفانيليا', en:'Vanilla Crème Caramel', descAr:'تحلية باردة ناعمة بصلصة الكراميل الذهبية.', descEn:'Silky chilled custard with golden caramel glaze.', price:4800, optsAr:['طبق فردي'], optsEn:['Single Serving'] },
-    { id:'cs4', icon:'🧁', ar:'كيكة التمر والجوز الدافئة', en:'Warm Date & Walnut Cake', descAr:'مقدّمة مع صوص توفي خفيف.', descEn:'Served warm with light toffee drizzle.', price:5500, optsAr:['بدون آيس كريم','مع آيس كريم'], optsEn:['Classic','With Ice Cream'] }
-  ]
-};
-
-const restaurantCats = [
-  { id:'all', ar:'كل الأصناف', en:'All Categories' },
-  { id:'grills', ar:'المشويات', en:'Grills' },
-  { id:'mains', ar:'الأطباق الرئيسية', en:'Main Courses' },
-  { id:'pasta', ar:'الباستا والبيتزا', en:'Pasta & Pizza' },
-  { id:'starters', ar:'المقبلات والسلطات', en:'Starters & Salads' }
-];
-
-const restaurantItems = [
-  { id:'rg1', cat:'grills', icon:'🥩', ar:'مشويات مشكلة فاخرة', en:'Luxury Mixed Grill', descAr:'كباب وأوصال وشيش طاووق مشوية على الفحم مع خبز وسلطة.', descEn:'Charcoal-grilled kebab, tikka & shish tawook with bread & salad.', price:22000, optsAr:['نفر فردي','طبق عائلي'], optsEn:['Single','Family Platter'] },
-  { id:'rg2', cat:'grills', icon:'🍖', ar:'أضلاع لحم مشوية بالأعشاب', en:'Herb-Grilled Lamb Chops', descAr:'متبلة بالروزماري والزيتون ومشوية بإتقان.', descEn:'Marinated in rosemary and grilled to perfection.', price:24500, optsAr:['عادي','دبل'], optsEn:['Regular','Double'] },
-  { id:'rmn1', cat:'mains', icon:'🍗', ar:'مندي دجاج بالزعفران', en:'Saffron Chicken Mandi', descAr:'أرز بسمتي طويل الحبة مطهو على البخار مع دجاج محمّر.', descEn:'Aromatic basmati rice served with roasted spiced chicken.', price:15500, optsAr:['نصف دجاجة','دجاجة كاملة'], optsEn:['Half Chicken','Whole Chicken'] },
-  { id:'rmn2', cat:'mains', icon:'🐟', ar:'فيليه سمك مشوي بالليمون', en:'Lemon Grilled Fish Fillet', descAr:'يقدّم مع أرز أبيض وخضار سوتيه.', descEn:'Served with steamed rice and sautéed vegetables.', price:18000, optsAr:['مع أرز','مع بطاطس'], optsEn:['With Rice','With Fries'] },
-  { id:'rp1', cat:'pasta', icon:'🍝', ar:'باستا ألفريدو بالدجاج', en:'Chicken Alfredo Pasta', descAr:'صوص كريمي غني بالجبنة والفطر.', descEn:'Rich creamy parmesan sauce with grilled chicken.', price:12500, optsAr:['وسط','كبير'], optsEn:['Medium','Large'] },
-  { id:'rp2', cat:'pasta', icon:'🍕', ar:'بيتزا مارغريتا بالريحان', en:'Basil Margherita Pizza', descAr:'عجينة رقيقة مع صلصة طماطم طازجة وموتزاريلا.', descEn:'Thin crust with fresh tomato sauce and mozzarella.', price:11500, optsAr:['وسط','عائلية'], optsEn:['Medium','Family'] },
-  { id:'rs1', cat:'starters', icon:'🥗', ar:'سلطة سيزر أو فتوش طازجة', en:'Fresh Caesar or Fattoush', descAr:'خضروات موسمية مقرمشة بتتبيلة زيت الزيتون والليمون.', descEn:'Crisp seasonal greens with olive oil & lemon dressing.', price:6800, optsAr:['فتوش','سيزر'], optsEn:['Fattoush','Caesar'] },
-  { id:'rs2', cat:'starters', icon:'🥣', ar:'شوربة عدس أو كريمة الدجاج', en:'Lentil or Chicken Cream Soup', descAr:'تُقدّم ساخنة مع خبز محمص.', descEn:'Served hot with toasted croutons.', price:5500, optsAr:['عدس','كريمة دجاج'], optsEn:['Lentil','Chicken Cream'] }
-];
-
 let lang = localStorage.getItem('tm_lang') || 'ar';
 let currentView = 'home';
 let prevView = 'home';
-let cafeSection = 'drinks';
-let restFilter = 'all';
 let cart = JSON.parse(localStorage.getItem('tm_cart') || '[]');
 let roomNights = {};
-let itemOpt = {};
 let deferredPrompt = null;
 
 rooms.forEach(r => { roomNights[r.id] = 1; });
-[...cafeItems.drinks, ...cafeItems.desserts, ...restaurantItems].forEach(x => { itemOpt[x.id] = 0; });
 
 const $ = id => document.getElementById(id);
 const t = (ar, en) => lang === 'ar' ? ar : en;
 const money = n => new Intl.NumberFormat(lang === 'ar' ? 'ar-SD' : 'en-US').format(n) + (lang === 'ar' ? ' ج.س' : ' SDG');
+
+$('tableDate').value = new Date().toISOString().split('T')[0];
 
 function showToast(msg){
   const el = $('toast');
@@ -403,7 +365,7 @@ function showToast(msg){
 function goView(v){
   if (v !== 'cart') prevView = v;
   currentView = v;
-  ['homeView','hotelView','cafeView','restView','searchView','cartView'].forEach(id => $(id).classList.add('hidden'));
+  ['homeView','hotelView','restView','searchView','cartView'].forEach(id => $(id).classList.add('hidden'));
   $(v + 'View').classList.remove('hidden');
   document.querySelectorAll('#bottomNav [data-nav]').forEach(b => b.classList.toggle('active', b.dataset.nav === v));
   window.scrollTo(0, 0);
@@ -430,48 +392,31 @@ function renderHotel(){
   }).join('');
 }
 
-function menuCardHTML(item, sourceLabel){
-  const oi = itemOpt[item.id] || 0;
-  const opts = lang === 'ar' ? item.optsAr : item.optsEn;
-  return `<article class="card">
-    <div class="pic">${item.icon}</div>
-    <h3>${t(item.ar, item.en)}</h3>
-    <div class="muted">${sourceLabel ? `<strong>${sourceLabel}</strong> • ` : ''}${t(item.descAr, item.descEn)}</div>
-    <div class="opts">${opts.map((o, i) => `<button class="chip ${oi === i ? 'active' : ''}" data-opt="${item.id}:${i}">${o}</button>`).join('')}</div>
-    <div class="price">${money(item.price)}</div>
-    <button class="btn gold" data-add="${item.id}">${t('أضف إلى الطلب', 'Add to Order')}</button>
-  </article>`;
-}
-
-function renderCafe(){
-  $('pickDrinks').classList.toggle('active', cafeSection === 'drinks');
-  $('pickDesserts').classList.toggle('active', cafeSection === 'desserts');
-  const list = cafeItems[cafeSection] || [];
-  $('cafeGrid').innerHTML = list.map(i => menuCardHTML(i)).join('');
-}
-
-function renderRestaurant(){
-  $('restPills').innerHTML = restaurantCats.map(c =>
-    `<button class="cat-pill ${restFilter === c.id ? 'active' : ''}" data-rfilter="${c.id}">${t(c.ar, c.en)}</button>`
+function renderTableControls(){
+  const pVal = +$('peopleInput').value || 1;
+  const tVal = +$('tablesInput').value || 1;
+  $('peopleChips').innerHTML = [1,2,4,6,8,10].map(n =>
+    `<button type="button" class="chip ${pVal === n ? 'active' : ''}" data-people="${n}">${n}</button>`
+  ).join('');
+  $('tableChips').innerHTML = [1,2,3,4,5].map(n =>
+    `<button type="button" class="chip ${tVal === n ? 'active' : ''}" data-tables="${n}">${n}</button>`
   ).join('');
 
-  const catsToShow = restFilter === 'all' ? restaurantCats.filter(c => c.id !== 'all') : restaurantCats.filter(c => c.id === restFilter);
-  $('restSections').innerHTML = catsToShow.map(c => {
-    const items = restaurantItems.filter(x => x.cat === c.id);
-    return `<div class="rest-group">
-      <h3 class="rest-group-title">🍽️ ${t(c.ar, c.en)}</h3>
-      <div class="grid">${items.map(i => menuCardHTML(i)).join('')}</div>
-    </div>`;
-  }).join('');
-}
+  const seat = $('seatingArea').value === 'garden'
+    ? t('الجلسات الخارجية الخضراء', 'Outdoor Green Garden')
+    : t('الصالة الداخلية', 'Indoor Hall');
+  const d = $('tableDate').value || '';
+  const tm = $('tableTime').value || '';
 
-function findMenuItem(id){
-  return [...cafeItems.drinks, ...cafeItems.desserts, ...restaurantItems].find(x => x.id === id);
+  $('tableSummary').innerHTML = t(
+    `<strong>ملخص حجز الطاولة:</strong><br>عدد الأشخاص: <b>${pVal}</b> • عدد الطاولات: <b>${tVal}</b><br>الجلسة: <b>${seat}</b> • الموعد: <b>${d} (${tm})</b>`,
+    `<strong>Table Booking Summary:</strong><br>Guests: <b>${pVal}</b> • Tables: <b>${tVal}</b><br>Seating: <b>${seat}</b> • Time: <b>${d} (${tm})</b>`
+  );
 }
 
 function saveCart(){ localStorage.setItem('tm_cart', JSON.stringify(cart)); }
 
-function addBooking(roomId){
+function addRoomBooking(roomId){
   const r = rooms.find(x => x.id === roomId);
   if (!r) return;
   const nights = roomNights[roomId] || 1;
@@ -483,27 +428,15 @@ function addBooking(roomId){
   showToast(t('تمت إضافة حجز الغرفة ✓', 'Room booking added ✓'));
 }
 
-function addFood(id){
-  const item = findMenuItem(id);
-  if (!item) return;
-  const oi = itemOpt[id] || 0;
-  const existing = cart.find(x => x.kind === 'food' && x.id === id && x.oi === oi);
-  if (existing) existing.qty += 1;
-  else cart.push({ kind:'food', id, oi, qty:1 });
-  saveCart();
-  renderCart();
-  showToast(t('تمت الإضافة إلى طلباتك ✓', 'Added to your orders ✓'));
-}
-
 function renderCart(){
-  const count = cart.reduce((s, x) => s + x.qty, 0);
+  const count = cart.reduce((s, x) => s + (x.qty || 1), 0);
   $('cartCount').textContent = count;
   $('navCartCount').textContent = count;
   $('clearCartBtn').classList.toggle('hidden', !cart.length);
   $('checkoutForm').classList.toggle('hidden', !cart.length);
 
   if (!cart.length){
-    $('cartItems').innerHTML = `<div class="empty">${t('لا توجد حجوزات أو طلبات حاليًا.', 'No bookings or orders yet.')}</div>`;
+    $('cartItems').innerHTML = `<div class="empty">${t('لا توجد حجوزات حاليًا.', 'No bookings yet.')}</div>`;
     $('cartTotal').textContent = '';
     return;
   }
@@ -530,49 +463,52 @@ function renderCart(){
         </div>
       </div>`;
     }
-    const item = findMenuItem(x.id);
-    if (!item) return '';
-    const sub = item.price * x.qty;
-    total += sub;
-    const optLabel = (lang === 'ar' ? item.optsAr : item.optsEn)[x.oi] || '';
+    const seatLabel = x.seating === 'garden'
+      ? t('الجلسات الخارجية الخضراء', 'Outdoor Green Garden')
+      : t('الصالة الداخلية', 'Indoor Hall');
     return `<div class="cart-row">
       <div>
-        <div><strong>${item.icon} ${t(item.ar, item.en)}</strong></div>
-        <div class="muted">${optLabel}</div>
-        <div class="muted">${money(item.price)} × ${x.qty} = <strong>${money(sub)}</strong></div>
+        <div><strong>🍽️ ${t('حجز طاولة في المطعم', 'Restaurant Table Booking')}</strong></div>
+        <div class="muted">${t('عدد الأشخاص:', 'Guests:')} <b>${x.people}</b> • ${t('عدد الطاولات:', 'Tables:')} <b>${x.tables}</b></div>
+        <div class="muted">${seatLabel} • ${x.date} (${x.time})</div>
       </div>
       <div class="qty">
-        <button class="btn" data-dec="${idx}">-</button>
-        <strong>${x.qty}</strong>
-        <button class="btn" data-inc="${idx}">+</button>
         <button class="btn" data-rem="${idx}">✕</button>
       </div>
     </div>`;
   }).join('');
-  $('cartTotal').textContent = t('الإجمالي: ', 'Total: ') + money(total);
+
+  $('cartTotal').textContent = total > 0
+    ? t('إجمالي حجز الغرف: ', 'Rooms Total: ') + money(total)
+    : t('حجز الطاولة مجاني بدون رسوم مسبقة', 'Table reservation has no upfront fee');
 }
 
 function runSearch(q){
   const term = q.trim().toLowerCase();
   if (!term) return;
-  const matchedRooms = rooms.filter(r => r.ar.toLowerCase().includes(term) || r.en.toLowerCase().includes(term) || r.shapeAr.toLowerCase().includes(term));
-  const matchedDrinks = cafeItems.drinks.filter(i => i.ar.toLowerCase().includes(term) || i.en.toLowerCase().includes(term));
-  const matchedDesserts = cafeItems.desserts.filter(i => i.ar.toLowerCase().includes(term) || i.en.toLowerCase().includes(term));
-  const matchedRest = restaurantItems.filter(i => i.ar.toLowerCase().includes(term) || i.en.toLowerCase().includes(term));
+  const matchedRooms = rooms.filter(r =>
+    r.ar.toLowerCase().includes(term) || r.en.toLowerCase().includes(term) ||
+    r.shapeAr.toLowerCase().includes(term) || r.shapeEn.toLowerCase().includes(term)
+  );
+  const tableMatch = ['طاولة','مطعم','حجز','table','restaurant','book'].some(w => w.includes(term) || term.includes(w));
 
   $('searchPageTitle').textContent = t(`نتائج البحث: "${q}"`, `Search Results: "${q}"`);
-  const html = [
-    ...matchedRooms.map(r => `<article class="card">
-      <div class="room-img">${roomIllustration(r.img)}</div>
-      <h3>${t(r.ar, r.en)}</h3>
-      <div class="specs"><span class="spec-pill">🛏️ ${t(r.roomsAr, r.roomsEn)}</span><span class="spec-pill">🚿 ${t(r.bathsAr, r.bathsEn)}</span></div>
-      <div class="price">${money(r.price)} / ${t('ليلة','night')}</div>
-      <button class="btn primary" data-book="${r.id}">${t('احجز الغرفة الآن', 'Book Room Now')}</button>
-    </article>`),
-    ...matchedDrinks.map(i => menuCardHTML(i, t('الكافيه - مشروبات','Café - Drinks'))),
-    ...matchedDesserts.map(i => menuCardHTML(i, t('الكافيه - حلويات','Café - Desserts'))),
-    ...matchedRest.map(i => menuCardHTML(i, t('المطعم','Restaurant')))
-  ].join('');
+  let html = matchedRooms.map(r => `<article class="card">
+    <div class="room-img">${roomIllustration(r.img)}</div>
+    <h3>${t(r.ar, r.en)}</h3>
+    <div class="specs"><span class="spec-pill">🛏️ ${t(r.roomsAr, r.roomsEn)}</span><span class="spec-pill">🚿 ${t(r.bathsAr, r.bathsEn)}</span></div>
+    <div class="price">${money(r.price)} / ${t('ليلة','night')}</div>
+    <button class="btn primary" data-book="${r.id}">${t('احجز الغرفة الآن', 'Book Room Now')}</button>
+  </article>`).join('');
+
+  if (tableMatch){
+    html += `<article class="card">
+      <div class="choice-icon">🍽️</div>
+      <h3>${t('حجز طاولة في المطعم', 'Restaurant Table Booking')}</h3>
+      <div class="muted">${t('اختر عدد الأشخاص وعدد الطاولات والموعد المناسب.', 'Choose number of guests, tables, and preferred time.')}</div>
+      <button class="btn gold" style="margin-top:14px" id="searchGoRest">${t('الانتقال لحجز الطاولة', 'Go to Table Booking')}</button>
+    </article>`;
+  }
 
   $('searchGrid').innerHTML = html || `<div class="empty">${t('لم نعثر على نتائج مطابقة.', 'No matching results found.')}</div>`;
   goView('search');
@@ -581,102 +517,106 @@ function runSearch(q){
 function applyLang(){
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-  document.title = t('Tasty & More | فندق ومطعم وكافيه', 'Tasty & More | Hotel, Café & Restaurant');
+  document.title = t('Tasty & More | فندق ومطعم', 'Tasty & More | Hotel & Restaurant');
   $('langBtn').textContent = lang === 'ar' ? 'EN' : 'عربي';
   $('installBtn').textContent = t('📲 تثبيت', '📲 Install');
-  $('searchInput').placeholder = t('ابحث عن غرفة أو مشروب أو وجبة...', 'Search rooms, drinks, dishes...');
+  $('searchInput').placeholder = t('ابحث عن غرفة أو حجز طاولة...', 'Search rooms or table booking...');
   $('searchBtn').textContent = t('بحث', 'Search');
-  $('heroBadge').textContent = t('فندق • كافيه • مطعم', 'HOTEL • CAFÉ • RESTAURANT');
+  $('heroBadge').textContent = t('فندق • مطعم', 'HOTEL • RESTAURANT');
   $('heroTitle').innerHTML = t('أهلاً بكم في <em>Tasty &amp; More</em>', 'Welcome to <em>Tasty &amp; More</em>');
-  $('heroDesc').textContent = t('اختر القسم الذي يناسبك من الأقسام الثلاثة بالأسفل لاستعراض الغرف الفندقية، أو قائمة الكافيه، أو أطباق المطعم بالعملة السودانية.', 'Choose one of the 3 main sections below to browse hotel rooms, café menu, or restaurant dishes in Sudanese Pounds.');
+  $('heroDesc').textContent = t('اختر بين قسم الفندق والغرف لاستعراض الأجنحة والأسعار بالعملة السودانية، أو قسم المطعم لحجز طاولتك بسهولة.', 'Choose between Hotel & Rooms to browse suites and prices in SDG, or Restaurant to book your table.');
   $('c1Title').textContent = t('الفندق والغرف', 'Hotel & Rooms');
   $('c1Desc').textContent = t('استعرض أشكال الغرف والأجنحة مع صورها وعدد الغرف ودورات المياه والأسعار.', 'Browse room styles with illustrations, room & bathroom counts, and prices.');
   $('c1Go').textContent = t('دخول إلى قسم الفندق ←', 'Open Hotel & Rooms →');
-  $('c2Title').textContent = t('الكافيه', 'Café');
-  $('c2Desc').textContent = t('اختر بين قسم المشروبات الساخنة والباردة أو قسم الحلويات الطازجة.', 'Choose between Hot & Cold Drinks or Fresh Desserts.');
-  $('c2Go').textContent = t('دخول إلى قسم الكافيه ←', 'Open Café →');
-  $('c3Title').textContent = t('المطعم', 'Restaurant');
-  $('c3Desc').textContent = t('تصفّح الأصناف المتعددة المقسّمة بين المشويات والأطباق الرئيسية والمقبلات.', 'Explore divided categories: Grills, Mains, Pasta & Starters.');
-  $('c3Go').textContent = t('دخول إلى قسم المطعم ←', 'Open Restaurant →');
+  $('c2Title').textContent = t('المطعم', 'Restaurant');
+  $('c2Desc').textContent = t('احجز طاولتك واختر عدد الأشخاص وعدد الطاولات ومكان الجلسة والموعد المناسب.', 'Book your table by choosing guests count, tables count, seating & time.');
+  $('c2Go').textContent = t('حجز طاولة في المطعم ←', 'Book a Table →');
 
   document.querySelectorAll('[data-home]').forEach(b => { b.textContent = t('← الرئيسية', '← Home'); });
   $('hotelPageTitle').textContent = t('الفندق والغرف', 'Hotel & Rooms');
-  $('cafePageTitle').textContent = t('الكافيه', 'Café');
-  $('cafeHint').textContent = t('اضغط على أحد الخيارين للاختيار بين المشروبات والحلويات:', 'Tap one of the two options to choose between Drinks and Desserts:');
-  $('pickDrinksTitle').textContent = t('المشروبات', 'Drinks');
-  $('pickDrinksDesc').textContent = t('قهوة مختصة، شاي، وعصائر طازجة', 'Specialty coffee, tea & fresh juices');
-  $('pickDessertsTitle').textContent = t('الحلويات', 'Desserts');
-  $('pickDessertsDesc').textContent = t('كيك، تشيز كيك، ومعجنات طازجة', 'Cakes, cheesecakes & fresh pastries');
-  $('restPageTitle').textContent = t('المطعم', 'Restaurant');
+  $('restPageTitle').textContent = t('حجز طاولة في المطعم', 'Restaurant Table Booking');
+  $('lblPeople').textContent = t('👥 عدد الأشخاص', '👥 Number of Guests');
+  $('lblTables').textContent = t('🪑 عدد الطاولات', '🪑 Number of Tables');
+  $('lblSeating').textContent = t('🌿 مكان الجلسة', '🌿 Seating Area');
+  $('optGarden').textContent = t('الجلسات الخارجية الخضراء', 'Outdoor Green Garden');
+  $('optIndoor').textContent = t('الصالة الداخلية', 'Indoor Hall');
+  $('lblDate').textContent = t('📅 التاريخ', '📅 Date');
+  $('lblTime').textContent = t('⏰ الوقت', '⏰ Time');
+  $('bookTableBtn').textContent = t('إضافة حجز الطاولة إلى حجوزاتي ✓', 'Add Table Booking ✓');
 
   $('backFromCart').textContent = t('← العودة', '← Back');
-  $('clearCartBtn').textContent = t('إفراغ القائمة', 'Clear all');
-  $('cartTitle').textContent = t('حجوزاتي وطلباتي', 'My Bookings & Orders');
-  $('checkoutTitle').textContent = t('تأكيد الحجز / الطلب', 'Confirm Booking / Order');
+  $('clearCartBtn').textContent = t('إفراغ الحجوزات', 'Clear all');
+  $('cartTitle').textContent = t('حجوزاتي', 'My Bookings');
+  $('checkoutTitle').textContent = t('تأكيد الحجز', 'Confirm Booking');
   $('custName').placeholder = t('الاسم الكامل', 'Full name');
   $('custPhone').placeholder = t('رقم الهاتف', 'Phone number');
-  $('optHotel').textContent = t('حجز فندق / خدمة الغرف', 'Hotel booking / Room service');
-  $('optDine').textContent = t('داخل المطعم أو الكافيه', 'Dine-in (Restaurant / Café)');
-  $('optDeliv').textContent = t('توصيل خارجي', 'External delivery');
   $('custNotes').placeholder = t('ملاحظات إضافية (اختياري)', 'Additional notes (optional)');
-  $('submitOrderBtn').textContent = t('تأكيد الآن ✓', 'Confirm Now ✓');
+  $('submitOrderBtn').textContent = t('تأكيد الحجز الآن ✓', 'Confirm Booking Now ✓');
 
   $('navHome').textContent = t('الرئيسية', 'Home');
   $('navHotel').textContent = t('الفندق', 'Hotel');
-  $('navCafe').textContent = t('الكافيه', 'Café');
-  $('navRest').textContent = t('المطعم', 'Food');
-  $('navCart').innerHTML = t('طلباتي (<b id="navCartCount">0</b>)', 'Orders (<b id="navCartCount">0</b>)');
-  $('footerText').textContent = t('© 2026 Tasty & More — فندق ومطعم وكافيه (العملة: الجنيه السوداني)', '© 2026 Tasty & More — Hotel, Café & Restaurant (Currency: SDG)');
+  $('navRest').textContent = t('المطعم', 'Restaurant');
+  $('navCart').innerHTML = t('حجوزاتي (<b id="navCartCount">0</b>)', 'Bookings (<b id="navCartCount">0</b>)');
+  $('footerText').textContent = t('© 2026 Tasty & More — فندق ومطعم (العملة: الجنيه السوداني)', '© 2026 Tasty & More — Hotel & Restaurant (Currency: SDG)');
 
   renderHotel();
-  renderCafe();
-  renderRestaurant();
+  renderTableControls();
   renderCart();
 }
 
 $('logoBtn').onclick = () => goView('home');
 $('openHotelCard').onclick = () => { renderHotel(); goView('hotel'); };
-$('openCafeCard').onclick = () => { renderCafe(); goView('cafe'); };
-$('openRestCard').onclick = () => { renderRestaurant(); goView('rest'); };
-$('pickDrinks').onclick = () => { cafeSection = 'drinks'; renderCafe(); };
-$('pickDesserts').onclick = () => { cafeSection = 'desserts'; renderCafe(); };
+$('openRestCard').onclick = () => { renderTableControls(); goView('rest'); };
 $('cartBtn').onclick = () => { renderCart(); goView('cart'); };
 $('backFromCart').onclick = () => goView(prevView || 'home');
 $('clearCartBtn').onclick = () => { cart = []; saveCart(); renderCart(); };
 $('langBtn').onclick = () => { lang = lang === 'ar' ? 'en' : 'ar'; localStorage.setItem('tm_lang', lang); applyLang(); };
 $('searchForm').onsubmit = e => { e.preventDefault(); runSearch($('searchInput').value); };
 
+['peopleInput','tablesInput','seatingArea','tableDate','tableTime'].forEach(id => {
+  $(id).addEventListener('input', renderTableControls);
+  $(id).addEventListener('change', renderTableControls);
+});
+
+$('tableForm').onsubmit = e => {
+  e.preventDefault();
+  cart.push({
+    kind: 'table',
+    people: Math.max(1, +$('peopleInput').value || 1),
+    tables: Math.max(1, +$('tablesInput').value || 1),
+    seating: $('seatingArea').value,
+    date: $('tableDate').value,
+    time: $('tableTime').value,
+    qty: 1
+  });
+  saveCart();
+  renderCart();
+  showToast(t('تمت إضافة حجز الطاولة ✓', 'Table booking added ✓'));
+  goView('cart');
+};
+
 $('checkoutForm').onsubmit = e => {
   e.preventDefault();
   const name = $('custName').value.trim();
-  alert(t(`أهلاً بك يا ${name}! تم تسجيل حجزك/طلبك التجريبي في Tasty & More بنجاح.`, `Welcome, ${name}! Your demo booking/order at Tasty & More has been received.`));
+  alert(t(`أهلاً بك يا ${name}! تم تسجيل حجزك التجريبي في Tasty & More بنجاح.`, `Welcome, ${name}! Your demo booking at Tasty & More has been received.`));
   cart = []; saveCart(); $('checkoutForm').reset(); renderCart(); goView('home');
 };
 
 document.addEventListener('click', e => {
   if (e.target.closest('[data-home]')){ goView('home'); return; }
+  if (e.target.id === 'searchGoRest'){ renderTableControls(); goView('rest'); return; }
 
   const nt = e.target.closest('[data-nights]');
   if (nt){ const [id, d] = nt.dataset.nights.split(':'); roomNights[id] = +d; renderHotel(); return; }
 
   const bk = e.target.closest('[data-book]');
-  if (bk){ addBooking(bk.dataset.book); return; }
+  if (bk){ addRoomBooking(bk.dataset.book); return; }
 
-  const op = e.target.closest('[data-opt]');
-  if (op){
-    const [id, oi] = op.dataset.opt.split(':');
-    itemOpt[id] = +oi;
-    if (currentView === 'cafe') renderCafe();
-    else if (currentView === 'rest') renderRestaurant();
-    else if (currentView === 'search') runSearch($('searchInput').value);
-    return;
-  }
+  const pp = e.target.closest('[data-people]');
+  if (pp){ $('peopleInput').value = pp.dataset.people; renderTableControls(); return; }
 
-  const ad = e.target.closest('[data-add]');
-  if (ad){ addFood(ad.dataset.add); return; }
-
-  const rf = e.target.closest('[data-rfilter]');
-  if (rf){ restFilter = rf.dataset.rfilter; renderRestaurant(); return; }
+  const tb = e.target.closest('[data-tables]');
+  if (tb){ $('tablesInput').value = tb.dataset.tables; renderTableControls(); return; }
 
   const inc = e.target.closest('[data-inc]');
   if (inc){ cart[+inc.dataset.inc].qty += 1; saveCart(); renderCart(); return; }
@@ -691,8 +631,7 @@ document.addEventListener('click', e => {
   if (nav){
     const v = nav.dataset.nav;
     if (v === 'hotel') renderHotel();
-    if (v === 'cafe') renderCafe();
-    if (v === 'rest') renderRestaurant();
+    if (v === 'rest') renderTableControls();
     if (v === 'cart') renderCart();
     goView(v);
   }
