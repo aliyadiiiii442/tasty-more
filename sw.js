@@ -1,5 +1,5 @@
-const CACHE = 'tasty-more-v7';
-const ASSETS = ['./', './index.html', './manifest.json', './icon.svg'];
+const CACHE = 'tasty-more-v8';
+const ASSETS = ['./', './index.html', './manifest.json', './logo.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)));
