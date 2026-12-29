@@ -1,8 +1,4 @@
-
-
-
-
-  <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
@@ -144,6 +140,16 @@ main{max-width:1180px;margin:auto;padding:24px 18px 40px}
 .receipt-preview{
   max-width:100%;max-height:220px;border-radius:10px;border:1px solid var(--line);margin-top:10px;object-fit:contain
 }
+.terms-box{
+  background:#fff8eb;border:2px solid #d97706;border-radius:14px;padding:14px;display:grid;gap:10px
+}
+.terms-title{color:#92400e;font-weight:bold;font-size:15px}
+.terms-text{color:#78350f;font-size:13px;line-height:1.75;margin:0}
+.agree-row{
+  display:flex;align-items:flex-start;gap:10px;cursor:pointer;background:#fff;padding:10px 12px;
+  border-radius:10px;border:1px solid #fcd34d;font-weight:bold;color:var(--ink);font-size:14px
+}
+.agree-row input{width:20px;height:20px;margin-top:2px;accent-color:var(--green);cursor:pointer;flex-shrink:0}
 
 .empty{background:var(--white);border:1px dashed var(--gold-green);padding:32px;text-align:center;border-radius:16px;color:var(--muted)}
 .cart-row{
@@ -187,7 +193,7 @@ footer{text-align:center;padding:26px 18px;color:var(--muted);border-top:1px sol
       <div><span>Tasty &amp; More</span><small id="brandSub">HOTEL • RESTAURANT</small></div>
     </div>
     <form class="search" id="searchForm">
-      <input id="searchInput" placeholder="ابحث عن غرفة أو حجز طاولة..." aria-label="Search">
+      <input id="searchInput" placeholder="ابحث عن غرفة أو جناح أو حجز طاولة..." aria-label="Search">
       <button id="searchBtn" type="submit">بحث</button>
     </form>
     <div class="actions">
@@ -205,7 +211,7 @@ footer{text-align:center;padding:26px 18px;color:var(--muted);border-top:1px sol
       <div>
         <span class="pill" id="heroBadge">فندق • مطعم</span>
         <h1 id="heroTitle">أهلاً بكم في <em>Tasty &amp; More</em></h1>
-        <p id="heroDesc">اختر بين قسم الفندق والغرف لاستعراض الأجنحة والأسعار بالعملة السودانية وحجز الغرفة بعربون عبر بنكك، أو قسم المطعم لحجز طاولتك بسهولة.</p>
+        <p id="heroDesc">اختر بين قسم الفندق والغرف لاستعراض الأجنحة والأسعار بالعملة السودانية وحجز الغرفة بربع القيمة عبر بنكك، أو قسم المطعم لحجز طاولتك بسهولة.</p>
       </div>
       <div class="hero-art">🌿</div>
     </div>
@@ -215,7 +221,7 @@ footer{text-align:center;padding:26px 18px;color:var(--muted);border-top:1px sol
         <div class="choice-num">1</div>
         <div class="choice-icon">🏨</div>
         <h2 id="c1Title">الفندق والغرف</h2>
-        <p id="c1Desc">استعرض أشكال الغرف والأجنحة مع صورها وعدد الغرف ودورات المياه، واحجز بدفع العربون عبر بنكك.</p>
+        <p id="c1Desc">استعرض أشكال الغرف والأجنحة مع صورها وعدد الغرف ودورات المياه، واحجز بدفع ربع القيمة (25%) عبر بنكك.</p>
         <div class="choice-go" id="c1Go">دخول إلى قسم الفندق ←</div>
       </div>
 
@@ -296,7 +302,7 @@ footer{text-align:center;padding:26px 18px;color:var(--muted);border-top:1px sol
     <div class="grid" id="searchGrid"></div>
   </section>
 
-  <!-- صفحة حجوزاتي + الدفع عبر بنكك -->
+  <!-- صفحة حجوزاتي + الدفع عبر بنكك + الشروط والأحكام -->
   <section id="cartView" class="hidden">
     <div class="page-bar">
       <button class="btn" id="backFromCart">← العودة</button>
@@ -318,7 +324,7 @@ footer{text-align:center;padding:26px 18px;color:var(--muted);border-top:1px sol
           <span class="bankak-badge" id="bankakBadge">بنكك (Bankak)</span>
         </div>
 
-        <div class="muted" id="bankakDesc">لتأكيد حجز الغرفة، يرجى تحويل مبلغ العربون (الديبوزت) على حساب الفندق في بنكك:</div>
+        <div class="muted" id="bankakDesc">لتأكيد حجز الغرفة، يرجى تحويل ربع قيمة الحجز (25% ديبوزت) على حساب الفندق في بنكك:</div>
 
         <div class="acct-box">
           <div>
@@ -347,6 +353,18 @@ footer{text-align:center;padding:26px 18px;color:var(--muted);border-top:1px sol
           <img id="receiptPreview" class="receipt-preview hidden" alt="Receipt Preview">
         </div>
 
+        <!-- الشروط والأحكام + خانة موافق -->
+        <div class="terms-box">
+          <div class="terms-title" id="termsTitle">⚠️ الشروط والأحكام قبل تأكيد الدفع</div>
+          <p class="terms-text" id="termsText">
+            تنبيه مهم: المبلغ المدفوع (عربون ربع القيمة) لن يُسترد إطلاقًا إذا تم التأخر عن موعد الحجز المحدد. يرجى الحضور في الموعد أو التواصل مسبقًا.
+          </p>
+          <label class="agree-row" for="agreeTerms">
+            <input type="checkbox" id="agreeTerms">
+            <span id="agreeLabel">موافق على الشروط والأحكام (الفلوس لن تُسترد إذا تم التأخر عن موعد الحجز)</span>
+          </label>
+        </div>
+
         <a id="waConfirmBtn" class="btn primary" target="_blank" rel="noopener">💬 إرسال تفاصيل الحجز والإيصال عبر واتساب</a>
       </div>
 
@@ -372,7 +390,19 @@ footer{text-align:center;padding:26px 18px;color:var(--muted);border-top:1px sol
 const BANKAK_ACCOUNT = '1234567';
 const HOTEL_PHONE_DISPLAY = '+249 91 234 5678';
 const HOTEL_WHATSAPP = '249912345678';
-const DEPOSIT_RATE = 0.5; // نسبة العربون (50%)
+const DEPOSIT_RATE = 0.25; // ربع القيمة (25%)
+
+function normalizeAr(str){
+  return (str || '')
+    .toLowerCase()
+    .replace(/[\u064B-\u065F\u0670]/g, '')
+    .replace(/[أإآ]/g, 'ا')
+    .replace(/ة/g, 'ه')
+    .replace(/ى/g, 'ي')
+    .replace(/ؤ/g, 'و')
+    .replace(/ئ/g, 'ي')
+    .trim();
+}
 
 function roomIllustration(variant){
   const palettes = {
@@ -403,10 +433,10 @@ function roomIllustration(variant){
 }
 
 const rooms = [
-  { id:'rm1', img:'deluxe', ar:'غرفة ديلوكس فندقية', en:'Deluxe Hotel Room', shapeAr:'غرفة مفردة/مزدوجة أنيقة', shapeEn:'Elegant Single/Double Style', roomsAr:'1 غرفة نوم', roomsEn:'1 Bedroom', bathsAr:'1 دورة مياه', bathsEn:'1 Bathroom', descAr:'تصميم هادئ مع شرفة وإفطار مجاني وخدمة غرف 24 ساعة.', descEn:'Calm design with balcony, free breakfast & 24h room service.', price:85000 },
-  { id:'rm2', img:'exec', ar:'جناح تنفيذي ذهبي', en:'Golden Executive Suite', shapeAr:'جناح بصالة استقبال خاصة', shapeEn:'Suite with Private Lounge', roomsAr:'2 غرفة (نوم + صالة)', roomsEn:'2 Rooms (Bedroom + Lounge)', bathsAr:'2 دورة مياه', bathsEn:'2 Bathrooms', descAr:'مساحة واسعة لرجال الأعمال والضيوف مع مكتب وإطلالة مميزة.', descEn:'Spacious layout for guests & business with desk and great view.', price:145000 },
-  { id:'rm3', img:'family', ar:'جناح عائلي كبير', en:'Large Family Suite', shapeAr:'غرفتان متصلتان للعائلات', shapeEn:'Connected Family Layout', roomsAr:'3 غرف (2 نوم + صالة)', roomsEn:'3 Rooms (2 Beds + Lounge)', bathsAr:'2 دورة مياه', bathsEn:'2 Bathrooms', descAr:'مثالي للعائلات مع مطبخ تحضيري صغير ودخول مجاني للمسبح.', descEn:'Ideal for families with kitchenette and complimentary pool access.', price:195000 },
-  { id:'rm4', img:'royal', ar:'الجناح الملكي الأخضر', en:'Royal Emerald Suite', shapeAr:'جناح بانورامي فاخر', shapeEn:'Luxury Panoramic Suite', roomsAr:'4 غرف (3 نوم + مجلس)', roomsEn:'4 Rooms (3 Beds + Hall)', bathsAr:'3 دورات مياه', bathsEn:'3 Bathrooms', descAr:'أرقى أجنحة الفندق بمساحة رحبة وإطلالة كاملة وضيافة VIP.', descEn:'Top luxury suite with full panoramic view and VIP hospitality.', price:260000 }
+  { id:'rm1', img:'deluxe', ar:'غرفة ديلوكس فندقية', en:'Deluxe Hotel Room', shapeAr:'غرفة مفردة/مزدوجة أنيقة', shapeEn:'Elegant Single/Double Style', roomsAr:'1 غرفة نوم', roomsEn:'1 Bedroom', bathsAr:'1 دورة مياه', bathsEn:'1 Bathroom', descAr:'تصميم هادئ مع شرفة وإفطار مجاني وخدمة غرف 24 ساعة.', descEn:'Calm design with balcony, free breakfast & 24h room service.', price:85000, tags:'فندق غرف غرفة سرير ديلوكس مزدوجة مفردة حمام دورة مياه hotel room' },
+  { id:'rm2', img:'exec', ar:'جناح تنفيذي ذهبي', en:'Golden Executive Suite', shapeAr:'جناح بصالة استقبال خاصة', shapeEn:'Suite with Private Lounge', roomsAr:'2 غرفة (نوم + صالة)', roomsEn:'2 Rooms (Bedroom + Lounge)', bathsAr:'2 دورة مياه', bathsEn:'2 Bathrooms', descAr:'مساحة واسعة لرجال الأعمال والضيوف مع مكتب وإطلالة مميزة.', descEn:'Spacious layout for guests & business with desk and great view.', price:145000, tags:'فندق غرف جناح سويت صالة ذهبي تنفيذي مكتب hotel suite' },
+  { id:'rm3', img:'family', ar:'جناح عائلي كبير', en:'Large Family Suite', shapeAr:'غرفتان متصلتان للعائلات', shapeEn:'Connected Family Layout', roomsAr:'3 غرف (2 نوم + صالة)', roomsEn:'3 Rooms (2 Beds + Lounge)', bathsAr:'2 دورة مياه', bathsEn:'2 Bathrooms', descAr:'مثالي للعائلات مع مطبخ تحضيري صغير ودخول مجاني للمسبح.', descEn:'Ideal for families with kitchenette and complimentary pool access.', price:195000, tags:'فندق غرف جناح عائلي كبير مسبح مطبخ hotel family suite' },
+  { id:'rm4', img:'royal', ar:'الجناح الملكي الأخضر', en:'Royal Emerald Suite', shapeAr:'جناح بانورامي فاخر', shapeEn:'Luxury Panoramic Suite', roomsAr:'4 غرف (3 نوم + مجلس)', roomsEn:'4 Rooms (3 Beds + Hall)', bathsAr:'3 دورات مياه', bathsEn:'3 Bathrooms', descAr:'أرقى أجنحة الفندق بمساحة رحبة وإطلالة كاملة وضيافة VIP.', descEn:'Top luxury suite with full panoramic view and VIP hospitality.', price:260000, tags:'فندق غرف جناح ملكي اخضر فاخر مجلس بانوراما hotel royal suite' }
 ];
 
 let lang = localStorage.getItem('tm_lang') || 'ar';
@@ -461,7 +491,7 @@ function renderHotel(){
       <div class="opts">${[1,2,3,5].map(d =>
         `<button class="chip ${n === d ? 'active' : ''}" data-nights="${r.id}:${d}">${d} ${t(d === 1 ? 'ليلة' : 'ليالٍ', d === 1 ? 'Night' : 'Nights')}</button>`
       ).join('')}</div>
-      <div class="price">${money(total)} <small style="font-weight:normal;color:var(--muted)">(${t('عربون بنكك:','Bankak deposit:')} ${money(dep)})</small></div>
+      <div class="price">${money(total)} <small style="font-weight:normal;color:var(--muted)">(${t('عربون ربع القيمة:','25% Deposit:')} ${money(dep)})</small></div>
       <button class="btn primary" data-book="${r.id}">${t('احجز الغرفة الآن', 'Book Room Now')}</button>
     </article>`;
   }).join('');
@@ -513,8 +543,8 @@ function updateWhatsAppLink(roomTotal, deposit){
     return `- ${t(r.ar, r.en)} (${x.nights} ${t('ليلة/ليالٍ','nights')}) × ${x.qty}`;
   }).join('\n');
   const msg = t(
-    `مرحبًا Tasty & More، أود تأكيد حجز الغرفة عبر بنكك:\nالاسم: ${name}\nالهاتف: ${phone}\nالغرف:\n${roomLines}\nالإجمالي: ${money(roomTotal)}\nالعربون المحوّل (بنكك): ${money(deposit)}\nرقم الإشعار/العملية: ${ref}\n(مرفق صورة إيصال بنكك)`,
-    `Hello Tasty & More, confirming room booking via Bankak:\nName: ${name}\nPhone: ${phone}\nRooms:\n${roomLines}\nTotal: ${money(roomTotal)}\nBankak Deposit: ${money(deposit)}\nRef: ${ref}\n(Receipt attached)`
+    `مرحبًا Tasty & More، أود تأكيد حجز الغرفة عبر بنكك:\nالاسم: ${name}\nالهاتف: ${phone}\nالغرف:\n${roomLines}\nالإجمالي: ${money(roomTotal)}\nالعربون المحوّل (25% بنكك): ${money(deposit)}\nرقم الإشعار/العملية: ${ref}\nأوافق على الشروط والأحكام (عدم استرداد المبلغ عند التأخر عن موعد الحجز).`,
+    `Hello Tasty & More, confirming room booking via Bankak:\nName: ${name}\nPhone: ${phone}\nRooms:\n${roomLines}\nTotal: ${money(roomTotal)}\nBankak Deposit (25%): ${money(deposit)}\nRef: ${ref}\nI agree to the terms (non-refundable if late).`
   );
   $('waConfirmBtn').href = `https://wa.me/${HOTEL_WHATSAPP}?text=${encodeURIComponent(msg)}`;
 }
@@ -573,15 +603,14 @@ function renderCart(){
   }).join('');
 
   $('bankakSection').classList.toggle('hidden', !hasRooms);
-  $('receiptFile').required = hasRooms;
 
   if (hasRooms){
     const deposit = Math.round(total * DEPOSIT_RATE);
     const remaining = total - deposit;
     $('cartTotal').textContent = t('إجمالي حجز الغرف: ', 'Rooms Total: ') + money(total);
     $('depositBanner').innerHTML = t(
-      `<strong>قيمة العربون المطلوب عبر بنكك (50%): <span style="font-size:17px">${money(deposit)}</span></strong><br>المتبقي عند الوصول للفندق: <b>${money(remaining)}</b>`,
-      `<strong>Required Bankak Deposit (50%): <span style="font-size:17px">${money(deposit)}</span></strong><br>Remaining upon check-in: <b>${money(remaining)}</b>`
+      `<strong>قيمة العربون المطلوب عبر بنكك (ربع القيمة 25%): <span style="font-size:17px">${money(deposit)}</span></strong><br>المتبقي عند الوصول للفندق: <b>${money(remaining)}</b>`,
+      `<strong>Required Bankak Deposit (25% Quarter): <span style="font-size:17px">${money(deposit)}</span></strong><br>Remaining upon check-in: <b>${money(remaining)}</b>`
     );
     updateWhatsAppLink(total, deposit);
   } else {
@@ -590,18 +619,27 @@ function renderCart(){
 }
 
 function runSearch(q){
-  const term = q.trim().toLowerCase();
-  if (!term) return;
-  const matchedRooms = rooms.filter(r =>
-    r.ar.toLowerCase().includes(term) || r.en.toLowerCase().includes(term) ||
-    r.shapeAr.toLowerCase().includes(term) || r.shapeEn.toLowerCase().includes(term)
-  );
-  const tableMatch = ['طاولة','مطعم','حجز','table','restaurant','book'].some(w => w.includes(term) || term.includes(w));
+  const raw = (q || '').trim();
+  if (!raw){
+    showToast(t('اكتب كلمة للبحث...', 'Type a search word...'));
+    $('searchInput').focus();
+    return;
+  }
+  const words = normalizeAr(raw).split(/\s+/).filter(Boolean);
 
-  $('searchPageTitle').textContent = t(`نتائج البحث: "${q}"`, `Search Results: "${q}"`);
+  const matchedRooms = rooms.filter(r => {
+    const hay = normalizeAr([r.ar, r.en, r.shapeAr, r.shapeEn, r.descAr, r.descEn, r.roomsAr, r.bathsAr, r.tags].join(' '));
+    return words.some(w => hay.includes(w));
+  });
+
+  const tableHay = normalizeAr('طاولة طاولات مطعم جلسة خارجية داخلية اشخاص غداء عشاء حجز طاوله restaurant table booking dinner lunch seating guests');
+  const tableMatch = words.some(w => tableHay.includes(w));
+
+  $('searchPageTitle').textContent = t(`نتائج البحث: "${raw}"`, `Search Results: "${raw}"`);
   let html = matchedRooms.map(r => `<article class="card">
     <div class="room-img">${roomIllustration(r.img)}</div>
     <h3>${t(r.ar, r.en)}</h3>
+    <div class="muted">${t(r.shapeAr, r.shapeEn)}</div>
     <div class="specs"><span class="spec-pill">🛏️ ${t(r.roomsAr, r.roomsEn)}</span><span class="spec-pill">🚿 ${t(r.bathsAr, r.bathsEn)}</span></div>
     <div class="price">${money(r.price)} / ${t('ليلة','night')}</div>
     <button class="btn primary" data-book="${r.id}">${t('احجز الغرفة الآن', 'Book Room Now')}</button>
@@ -616,7 +654,7 @@ function runSearch(q){
     </article>`;
   }
 
-  $('searchGrid').innerHTML = html || `<div class="empty">${t('لم نعثر على نتائج مطابقة.', 'No matching results found.')}</div>`;
+  $('searchGrid').innerHTML = html || `<div class="empty">${t('لم نعثر على نتائج مطابقة. جرّب كلمات مثل: ديلوكس، جناح، غرفة، مطعم، طاولة.', 'No matching results found. Try: deluxe, suite, room, restaurant, table.')}</div>`;
   goView('search');
 }
 
@@ -626,13 +664,13 @@ function applyLang(){
   document.title = t('Tasty & More | فندق ومطعم', 'Tasty & More | Hotel & Restaurant');
   $('langBtn').textContent = lang === 'ar' ? 'EN' : 'عربي';
   $('installBtn').textContent = t('📲 تثبيت', '📲 Install');
-  $('searchInput').placeholder = t('ابحث عن غرفة أو حجز طاولة...', 'Search rooms or table booking...');
+  $('searchInput').placeholder = t('ابحث عن غرفة أو جناح أو حجز طاولة...', 'Search rooms, suites, or table...');
   $('searchBtn').textContent = t('بحث', 'Search');
   $('heroBadge').textContent = t('فندق • مطعم', 'HOTEL • RESTAURANT');
   $('heroTitle').innerHTML = t('أهلاً بكم في <em>Tasty &amp; More</em>', 'Welcome to <em>Tasty &amp; More</em>');
-  $('heroDesc').textContent = t('اختر بين قسم الفندق والغرف لاستعراض الأجنحة والأسعار بالعملة السودانية وحجز الغرفة بعربون عبر بنكك، أو قسم المطعم لحجز طاولتك بسهولة.', 'Choose Hotel & Rooms to view suites in SDG and book with a Bankak deposit, or Restaurant to reserve your table.');
+  $('heroDesc').textContent = t('اختر بين قسم الفندق والغرف لاستعراض الأجنحة والأسعار بالعملة السودانية وحجز الغرفة بربع القيمة عبر بنكك، أو قسم المطعم لحجز طاولتك بسهولة.', 'Choose Hotel & Rooms to view suites in SDG and book with a 25% Bankak deposit, or Restaurant to reserve your table.');
   $('c1Title').textContent = t('الفندق والغرف', 'Hotel & Rooms');
-  $('c1Desc').textContent = t('استعرض أشكال الغرف والأجنحة مع صورها وعدد الغرف ودورات المياه، واحجز بدفع العربون عبر بنكك.', 'Browse room styles with illustrations, room & bathroom counts, and book via Bankak deposit.');
+  $('c1Desc').textContent = t('استعرض أشكال الغرف والأجنحة مع صورها وعدد الغرف ودورات المياه، واحجز بدفع ربع القيمة (25%) عبر بنكك.', 'Browse room styles with illustrations, room & bathroom counts, and book via 25% Bankak deposit.');
   $('c1Go').textContent = t('دخول إلى قسم الفندق ←', 'Open Hotel & Rooms →');
   $('c2Title').textContent = t('المطعم', 'Restaurant');
   $('c2Desc').textContent = t('احجز طاولتك واختر عدد الأشخاص وعدد الطاولات ومكان الجلسة والموعد المناسب.', 'Book your table by choosing guests count, tables count, seating & time.');
@@ -658,7 +696,7 @@ function applyLang(){
   $('custPhone').placeholder = t('رقم الهاتف', 'Phone number');
   $('bankakTitle').textContent = t('💳 طريقة التحويل: بنكك', '💳 Transfer Method: Bankak');
   $('bankakBadge').textContent = t('بنكك (Bankak)', 'Bankak');
-  $('bankakDesc').textContent = t('لتأكيد حجز الغرفة، يرجى تحويل مبلغ العربون (الديبوزت) على حساب الفندق في بنكك:', 'To confirm your room booking, please transfer the deposit to the hotel Bankak account:');
+  $('bankakDesc').textContent = t('لتأكيد حجز الغرفة، يرجى تحويل ربع قيمة الحجز (25% ديبوزت) على حساب الفندق في بنكك:', 'To confirm your room booking, please transfer 25% of the booking total (quarter deposit) to the hotel Bankak account:');
   $('acctLabel').textContent = t('رقم حساب الفندق في بنكك:', 'Hotel Bankak Account Number:');
   $('acctOwner').textContent = t('اسم الحساب: فندق Tasty & More', 'Account Name: Tasty & More Hotel');
   $('copyAcctBtn').textContent = t('نسخ الحساب', 'Copy Account');
@@ -666,6 +704,9 @@ function applyLang(){
   $('copyPhoneBtn').textContent = t('نسخ الرقم', 'Copy Number');
   $('txRef').placeholder = t('رقم العملية / الإشعار في بنكك (اختياري)', 'Bankak transaction / reference number (optional)');
   $('uploadLabel').textContent = t('📎 ارفع صورة إيصال التحويل أو الإشعار لتأكيد الحجز', '📎 Upload transfer receipt / screenshot to confirm');
+  $('termsTitle').textContent = t('⚠️ الشروط والأحكام قبل تأكيد الدفع', '⚠️ Terms & Conditions Before Payment');
+  $('termsText').textContent = t('تنبيه مهم: المبلغ المدفوع (عربون ربع القيمة) لن يُسترد إطلاقًا إذا تم التأخر عن موعد الحجز المحدد. يرجى الحضور في الموعد أو التواصل مسبقًا.', 'Important Notice: The paid deposit (25%) is strictly non-refundable if you arrive late for your scheduled reservation time.');
+  $('agreeLabel').textContent = t('موافق على الشروط والأحكام (الفلوس لن تُسترد إذا تم التأخر عن موعد الحجز)', 'I agree to the Terms & Conditions (deposit is non-refundable if late)');
   $('waConfirmBtn').textContent = t('💬 إرسال تفاصيل الحجز والإيصال عبر واتساب', '💬 Send booking & receipt on WhatsApp');
   $('custNotes').placeholder = t('ملاحظات إضافية (اختياري)', 'Additional notes (optional)');
   $('submitOrderBtn').textContent = t('تأكيد الحجز الآن ✓', 'Confirm Booking Now ✓');
@@ -689,6 +730,7 @@ $('backFromCart').onclick = () => goView(prevView || 'home');
 $('clearCartBtn').onclick = () => {
   cart = []; saveCart(); hasReceiptImage = false;
   $('receiptFile').value = ''; $('receiptPreview').classList.add('hidden');
+  $('agreeTerms').checked = false;
   renderCart();
 };
 $('langBtn').onclick = () => { lang = lang === 'ar' ? 'en' : 'ar'; localStorage.setItem('tm_lang', lang); applyLang(); };
@@ -723,6 +765,13 @@ $('receiptFile').onchange = e => {
   reader.readAsDataURL(file);
 };
 
+$('waConfirmBtn').onclick = e => {
+  if (!$('agreeTerms').checked){
+    e.preventDefault();
+    alert(t('يرجى وضع علامة "موافق" على الشروط والأحكام أولاً (عدم استرداد الفلوس عند التأخر عن موعد الحجز).', 'Please check "I agree" to the Terms & Conditions first.'));
+  }
+};
+
 $('tableForm').onsubmit = e => {
   e.preventDefault();
   cart.push({
@@ -743,21 +792,29 @@ $('tableForm').onsubmit = e => {
 $('checkoutForm').onsubmit = e => {
   e.preventDefault();
   const hasRooms = cart.some(x => x.kind === 'room');
-  if (hasRooms && !hasReceiptImage){
-    alert(t('يرجى رفع صورة إيصال التحويل أو الإشعار من بنكك لتأكيد حجز الغرفة.', 'Please upload your Bankak transfer receipt image to confirm the room booking.'));
-    return;
+  if (hasRooms){
+    if (!$('agreeTerms').checked){
+      alert(t('يجب الضغط على "موافق" على الشروط والأحكام (أن الفلوس لن تُسترد إذا تم التأخر عن موعد الحجز) قبل تأكيد الدفع.', 'You must check "I agree" to the Terms & Conditions before confirming payment.'));
+      $('agreeTerms').focus();
+      return;
+    }
+    if (!hasReceiptImage){
+      alert(t('يرجى رفع صورة إيصال التحويل أو الإشعار من بنكك لتأكيد حجز الغرفة.', 'Please upload your Bankak transfer receipt image to confirm the room booking.'));
+      return;
+    }
   }
   const name = $('custName').value.trim();
   alert(t(
     hasRooms
-      ? `شكرًا لك يا ${name}! تم استلام بيانات الحجز وصورة إيصال بنكك بنجاح (نسخة تجريبية). للمتابعة الفورية يمكنك إرسالها عبر زر واتساب.`
+      ? `شكرًا لك يا ${name}! تم تسجيل موافقتك على الشروط واستلام الحجز وصورة إيصال بنكك بنجاح (نسخة تجريبية).`
       : `أهلاً بك يا ${name}! تم تسجيل حجز الطاولة في Tasty & More بنجاح.`,
     hasRooms
-      ? `Thank you, ${name}! Your booking and Bankak receipt were received (Demo). You can also send them directly via WhatsApp.`
+      ? `Thank you, ${name}! Your agreement, booking, and Bankak receipt were received (Demo).`
       : `Welcome, ${name}! Your table booking at Tasty & More has been recorded.`
   ));
   cart = []; saveCart(); hasReceiptImage = false;
   $('checkoutForm').reset(); $('receiptPreview').classList.add('hidden');
+  $('agreeTerms').checked = false;
   renderCart(); goView('home');
 };
 
@@ -807,7 +864,3 @@ applyLang();
 </script>
 </body>
 </html>
-
-
-  
-    
