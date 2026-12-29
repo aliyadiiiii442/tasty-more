@@ -21,7 +21,7 @@ header{
   position:sticky;top:0;z-index:10;background:linear-gradient(90deg,#053b2c,#064e3b);
   border-bottom:3px solid var(--gold-green);color:#fff;box-shadow:0 4px 18px #052e2230
 }
-.top{max-width:1180px;margin:auto;padding:12px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top{max-width:1180px;margin:auto;padding:12px 18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .logo{font-size:20px;font-weight:900;color:#fff;cursor:pointer;display:flex;align-items:center;gap:10px;white-space:nowrap}
 .logo-badge{
   width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,var(--gold-bright),var(--gold-green));
@@ -38,7 +38,7 @@ header{
   border-start-end-radius:12px;border-end-end-radius:12px;border-start-start-radius:0;border-end-start-radius:0
 }
 .actions{display:flex;gap:8px;align-items:center}
-.btn{background:var(--white);border:1px solid var(--line);color:var(--green);border-radius:11px;padding:9px 13px;cursor:pointer;font:inherit;transition:.16s;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn{background:var(--white);border:1px solid var(--line);color:var(--green);border-radius:11px;padding:9px 12px;cursor:pointer;font:inherit;transition:.16s;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
 .btn.header-btn{background:#0a5c46;border-color:#267961;color:#fff}
 .btn.primary{background:linear-gradient(135deg,var(--green),var(--green2));border-color:var(--green);color:#fff;font-weight:bold}
 .btn.gold{background:linear-gradient(135deg,var(--gold-bright),var(--gold-green));border-color:var(--gold-green);color:#052e22;font-weight:bold}
@@ -99,9 +99,9 @@ main{max-width:1180px;margin:auto;padding:24px 18px 40px}
 .chip.active{background:var(--gold-soft);border-color:var(--gold-green);color:var(--green);font-weight:bold}
 .card .btn{width:100%;margin-top:auto}
 
-.booking-panel{
-  background:var(--white);border:2px solid var(--gold-green);border-radius:22px;padding:26px;max-width:620px;
-  box-shadow:0 10px 28px #064e3b12;display:grid;gap:16px
+.booking-panel,.support-card{
+  background:var(--white);border:2px solid var(--gold-green);border-radius:22px;padding:24px;max-width:640px;
+  box-shadow:0 10px 28px #064e3b12;display:grid;gap:14px
 }
 .field-group{display:grid;gap:8px}
 .field-group label{font-weight:bold;color:var(--green);font-size:15px}
@@ -110,8 +110,9 @@ main{max-width:1180px;margin:auto;padding:24px 18px 40px}
   width:110px;border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;
   font-weight:bold;text-align:center;color:var(--green);background:var(--bg);outline:none
 }
-.num-input:focus,.booking-panel select:focus,.booking-panel input:focus{border-color:var(--gold-green);background:var(--white)}
-.booking-panel select,.booking-panel input[type="date"],.booking-panel input[type="time"]{
+.num-input:focus,.booking-panel select:focus,.booking-panel input:focus,.support-card input:focus,.support-card select:focus,.support-card textarea:focus{border-color:var(--gold-green);background:var(--white)}
+.booking-panel select,.booking-panel input[type="date"],.booking-panel input[type="time"],
+.support-card input,.support-card select,.support-card textarea{
   width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;font:inherit;outline:none;background:var(--bg);color:var(--ink)
 }
 .two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -119,6 +120,8 @@ main{max-width:1180px;margin:auto;padding:24px 18px 40px}
   background:var(--gold-soft);border:1px dashed var(--gold-green);border-radius:14px;padding:14px;
   color:var(--green);font-size:14px;line-height:1.8
 }
+.faq-item{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.faq-item strong{color:var(--green);display:block;margin-bottom:4px}
 
 .bankak-box{
   background:linear-gradient(135deg,#ffffff,var(--gold-soft));border:2px solid var(--gold-green);
@@ -197,6 +200,7 @@ footer{text-align:center;padding:26px 18px;color:var(--muted);border-top:1px sol
       <button id="searchBtn" type="submit">بحث</button>
     </form>
     <div class="actions">
+      <button class="btn header-btn" id="supportBtn">💬 الدعم</button>
       <button class="btn header-btn hidden" id="installBtn">📲 تثبيت</button>
       <button class="btn header-btn" id="langBtn">EN</button>
       <button class="btn gold" id="cartBtn">🛎️ <span id="cartCount">0</span></button>
@@ -293,6 +297,56 @@ footer{text-align:center;padding:26px 18px;color:var(--muted);border-top:1px sol
     </form>
   </section>
 
+  <!-- صفحة الدعم والمساعدة -->
+  <section id="supportView" class="hidden">
+    <div class="page-bar">
+      <button class="btn" data-home>← الرئيسية</button>
+      <h2 id="supportPageTitle">الدعم والمساعدة</h2>
+    </div>
+
+    <div class="grid" style="align-items:start">
+      <div class="support-card">
+        <h3 id="supDirectTitle" style="margin:0;color:var(--green)">📞 تواصل مباشر مع خدمة العملاء</h3>
+        <div class="acct-box">
+          <div>
+            <div class="muted" id="supPhoneLabel">رقم الدعم والحجوزات:</div>
+            <div class="acct-num" id="supPhoneDisplay">+249 91 234 5678</div>
+          </div>
+          <a class="btn gold" id="callSupportBtn" href="tel:+249912345678">📞 اتصال</a>
+        </div>
+        <a class="btn primary" id="waSupportBtn" target="_blank" rel="noopener">💬 محادثة فورية عبر واتساب</a>
+
+        <h3 id="faqTitle" style="margin:8px 0 0;color:var(--green)">❓ أسئلة شائعة</h3>
+        <div class="faq-item">
+          <strong id="faq1Q">كيف أؤكد حجز الغرفة عبر بنكك؟</strong>
+          <span class="muted" id="faq1A">اختر الغرفة وعدد الليالي، ثم حوّل ربع القيمة (25%) على حساب بنكك الظاهر وارفع صورة الإيصال مع الموافقة على الشروط.</span>
+        </div>
+        <div class="faq-item">
+          <strong id="faq2Q">هل يُسترد العربون عند التأخر؟</strong>
+          <span class="muted" id="faq2A">حسب شروط الفندق، مبلغ العربون (25%) لا يُسترد في حال التأخر عن موعد الحجز المحدد.</span>
+        </div>
+        <div class="faq-item">
+          <strong id="faq3Q">هل حجز الطاولة في المطعم برسوم؟</strong>
+          <span class="muted" id="faq3A">لا، حجز الطاولة مجاني بالكامل، فقط حدد عدد الأشخاص وعدد الطاولات والموعد.</span>
+        </div>
+      </div>
+
+      <form class="support-card" id="supportForm">
+        <h3 id="supFormTitle" style="margin:0;color:var(--green)">✉️ أرسل استفسارك أو طلب مساعدة</h3>
+        <input id="supName" type="text" required placeholder="الاسم الكامل">
+        <input id="supPhone" type="tel" required placeholder="رقم الهاتف">
+        <select id="supTopic">
+          <option value="room" id="topRoom">استفسار عن حجز غرفة</option>
+          <option value="bankak" id="topBankak">مساعدة في التحويل عبر بنكك</option>
+          <option value="table" id="topTable">استفسار عن حجز طاولة مطعم</option>
+          <option value="other" id="topOther">ملاحظة أو شكوى أخرى</option>
+        </select>
+        <textarea id="supMsg" rows="4" required placeholder="اكتب رسالتك أو مشكلتك هنا..."></textarea>
+        <button type="submit" class="btn gold" id="supSubmitBtn">إرسال إلى الدعم ✓</button>
+      </form>
+    </div>
+  </section>
+
   <!-- صفحة نتائج البحث -->
   <section id="searchView" class="hidden">
     <div class="page-bar">
@@ -380,6 +434,7 @@ footer{text-align:center;padding:26px 18px;color:var(--muted);border-top:1px sol
   <button data-nav="home" class="active"><span>🏠</span><span id="navHome">الرئيسية</span></button>
   <button data-nav="hotel"><span>🏨</span><span id="navHotel">الفندق</span></button>
   <button data-nav="rest"><span>🍽️</span><span id="navRest">المطعم</span></button>
+  <button data-nav="support"><span>💬</span><span id="navSupport">الدعم</span></button>
   <button data-nav="cart"><span>🛎️</span><span id="navCart">حجوزاتي (<b id="navCartCount">0</b>)</span></button>
 </nav>
 
@@ -393,7 +448,7 @@ const HOTEL_WHATSAPP = '249912345678';
 const DEPOSIT_RATE = 0.25; // ربع القيمة (25%)
 
 if ('caches' in window){
-  caches.keys().then(keys => keys.forEach(k => { if (k !== 'tasty-more-v6') caches.delete(k); }));
+  caches.keys().then(keys => keys.forEach(k => { if (k !== 'tasty-more-v7') caches.delete(k); }));
 }
 
 function normalizeAr(str){
@@ -460,6 +515,9 @@ const money = n => new Intl.NumberFormat(lang === 'ar' ? 'ar-SD' : 'en-US').form
 $('tableDate').value = new Date().toISOString().split('T')[0];
 $('bankakAcctDisplay').textContent = BANKAK_ACCOUNT;
 $('confirmPhoneDisplay').textContent = HOTEL_PHONE_DISPLAY;
+$('supPhoneDisplay').textContent = HOTEL_PHONE_DISPLAY;
+$('callSupportBtn').href = `tel:+${HOTEL_WHATSAPP}`;
+$('waSupportBtn').href = `https://wa.me/${HOTEL_WHATSAPP}`;
 
 function showToast(msg){
   const el = $('toast');
@@ -472,7 +530,7 @@ function showToast(msg){
 function goView(v){
   if (v !== 'cart') prevView = v;
   currentView = v;
-  ['homeView','hotelView','restView','searchView','cartView'].forEach(id => $(id).classList.add('hidden'));
+  ['homeView','hotelView','restView','supportView','searchView','cartView'].forEach(id => $(id).classList.add('hidden'));
   $(v + 'View').classList.remove('hidden');
   document.querySelectorAll('#bottomNav [data-nav]').forEach(b => b.classList.toggle('active', b.dataset.nav === v));
   window.scrollTo(0, 0);
@@ -639,6 +697,9 @@ function runSearch(q){
   const tableHay = normalizeAr('طاولة طاولات مطعم جلسة خارجية داخلية اشخاص غداء عشاء حجز طاوله restaurant table booking dinner lunch seating guests');
   const tableMatch = words.some(w => tableHay.includes(w));
 
+  const supportHay = normalizeAr('دعم مساعدة تواصل اتصال شكوى استفسار بنكك رقم هاتف support help contact');
+  const supportMatch = words.some(w => supportHay.includes(w));
+
   $('searchPageTitle').textContent = t(`نتائج البحث: "${raw}"`, `Search Results: "${raw}"`);
   let html = matchedRooms.map(r => `<article class="card">
     <div class="room-img">${roomIllustration(r.img)}</div>
@@ -658,7 +719,16 @@ function runSearch(q){
     </article>`;
   }
 
-  $('searchGrid').innerHTML = html || `<div class="empty">${t('لم نعثر على نتائج مطابقة. جرّب كلمات مثل: ديلوكس، جناح، غرفة، مطعم، طاولة.', 'No matching results found. Try: deluxe, suite, room, restaurant, table.')}</div>`;
+  if (supportMatch){
+    html += `<article class="card">
+      <div class="choice-icon">💬</div>
+      <h3>${t('الدعم والمساعدة', 'Support & Help')}</h3>
+      <div class="muted">${t('تواصل معنا مباشرة أو أرسل استفسارك لفريق الدعم.', 'Contact us directly or send your inquiry to support.')}</div>
+      <button class="btn primary" style="margin-top:14px" id="searchGoSupport">${t('فتح صفحة الدعم', 'Open Support')}</button>
+    </article>`;
+  }
+
+  $('searchGrid').innerHTML = html || `<div class="empty">${t('لم نعثر على نتائج مطابقة. جرّب كلمات مثل: ديلوكس، جناح، غرفة، مطعم، طاولة، دعم.', 'No matching results found. Try: deluxe, suite, room, restaurant, table, support.')}</div>`;
   goView('search');
 }
 
@@ -667,6 +737,7 @@ function applyLang(){
   document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
   document.title = t('Tasty & More | فندق ومطعم', 'Tasty & More | Hotel & Restaurant');
   $('langBtn').textContent = lang === 'ar' ? 'EN' : 'عربي';
+  $('supportBtn').textContent = t('💬 الدعم', '💬 Support');
   $('installBtn').textContent = t('📲 تثبيت', '📲 Install');
   $('searchInput').placeholder = t('ابحث عن غرفة أو جناح أو حجز طاولة...', 'Search rooms, suites, or table...');
   $('searchBtn').textContent = t('بحث', 'Search');
@@ -691,6 +762,28 @@ function applyLang(){
   $('lblDate').textContent = t('📅 التاريخ', '📅 Date');
   $('lblTime').textContent = t('⏰ الوقت', '⏰ Time');
   $('bookTableBtn').textContent = t('إضافة حجز الطاولة إلى حجوزاتي ✓', 'Add Table Booking ✓');
+
+  $('supportPageTitle').textContent = t('الدعم والمساعدة', 'Support & Help');
+  $('supDirectTitle').textContent = t('📞 تواصل مباشر مع خدمة العملاء', '📞 Direct Customer Support');
+  $('supPhoneLabel').textContent = t('رقم الدعم والحجوزات:', 'Support & Reservations Phone:');
+  $('callSupportBtn').textContent = t('📞 اتصال', '📞 Call');
+  $('waSupportBtn').textContent = t('💬 محادثة فورية عبر واتساب', '💬 Live WhatsApp Chat');
+  $('faqTitle').textContent = t('❓ أسئلة شائعة', '❓ Frequently Asked Questions');
+  $('faq1Q').textContent = t('كيف أؤكد حجز الغرفة عبر بنكك؟', 'How do I confirm a room booking via Bankak?');
+  $('faq1A').textContent = t('اختر الغرفة وعدد الليالي، ثم حوّل ربع القيمة (25%) على حساب بنكك الظاهر وارفع صورة الإيصال مع الموافقة على الشروط.', 'Select the room & nights, transfer 25% to the shown Bankak account, upload the receipt, and agree to the terms.');
+  $('faq2Q').textContent = t('هل يُسترد العربون عند التأخر؟', 'Is the deposit refundable if I am late?');
+  $('faq2A').textContent = t('حسب شروط الفندق، مبلغ العربون (25%) لا يُسترد في حال التأخر عن موعد الحجز المحدد.', 'Per hotel policy, the 25% deposit is non-refundable in case of late arrival.');
+  $('faq3Q').textContent = t('هل حجز الطاولة في المطعم برسوم؟', 'Is there a fee for restaurant table booking?');
+  $('faq3A').textContent = t('لا، حجز الطاولة مجاني بالكامل، فقط حدد عدد الأشخاص وعدد الطاولات والموعد.', 'No, table reservations are free. Just choose guests, tables, and time.');
+  $('supFormTitle').textContent = t('✉️ أرسل استفسارك أو طلب مساعدة', '✉️ Send Your Inquiry or Help Request');
+  $('supName').placeholder = t('الاسم الكامل', 'Full name');
+  $('supPhone').placeholder = t('رقم الهاتف', 'Phone number');
+  $('topRoom').textContent = t('استفسار عن حجز غرفة', 'Room booking inquiry');
+  $('topBankak').textContent = t('مساعدة في التحويل عبر بنكك', 'Bankak transfer assistance');
+  $('topTable').textContent = t('استفسار عن حجز طاولة مطعم', 'Restaurant table inquiry');
+  $('topOther').textContent = t('ملاحظة أو شكوى أخرى', 'Other note or feedback');
+  $('supMsg').placeholder = t('اكتب رسالتك أو مشكلتك هنا...', 'Write your message or issue here...');
+  $('supSubmitBtn').textContent = t('إرسال إلى الدعم ✓', 'Send to Support ✓');
 
   $('backFromCart').textContent = t('← العودة', '← Back');
   $('clearCartBtn').textContent = t('إفراغ الحجوزات', 'Clear all');
@@ -718,6 +811,7 @@ function applyLang(){
   $('navHome').textContent = t('الرئيسية', 'Home');
   $('navHotel').textContent = t('الفندق', 'Hotel');
   $('navRest').textContent = t('المطعم', 'Restaurant');
+  $('navSupport').textContent = t('الدعم', 'Support');
   $('navCart').innerHTML = t('حجوزاتي (<b id="navCartCount">0</b>)', 'Bookings (<b id="navCartCount">0</b>)');
   $('footerText').textContent = t('© 2026 Tasty & More — فندق ومطعم (بنكك 25% • الجنيه السوداني)', '© 2026 Tasty & More — Hotel & Restaurant (Bankak 25% • SDG)');
 
@@ -727,6 +821,7 @@ function applyLang(){
 }
 
 $('logoBtn').onclick = () => goView('home');
+$('supportBtn').onclick = () => goView('support');
 $('openHotelCard').onclick = () => { renderHotel(); goView('hotel'); };
 $('openRestCard').onclick = () => { renderTableControls(); goView('rest'); };
 $('cartBtn').onclick = () => { renderCart(); goView('cart'); };
@@ -793,6 +888,22 @@ $('tableForm').onsubmit = e => {
   goView('cart');
 };
 
+$('supportForm').onsubmit = e => {
+  e.preventDefault();
+  const name = $('supName').value.trim();
+  const topicText = $('supTopic').options[$('supTopic').selectedIndex].text;
+  const msg = $('supMsg').value.trim();
+  const waText = t(
+    `رسالة دعم - Tasty & More\nالاسم: ${name}\nالهاتف: ${$('supPhone').value.trim()}\nالموضوع: ${topicText}\nالرسالة: ${msg}`,
+    `Support Message - Tasty & More\nName: ${name}\nPhone: ${$('supPhone').value.trim()}\nTopic: ${topicText}\nMessage: ${msg}`
+  );
+  if (confirm(t(`تم تجهيز رسالتك يا ${name}. هل تود إرسالها مباشرة عبر واتساب الدعم؟`, `Your message is ready, ${name}. Send it directly via Support WhatsApp?`))){
+    window.open(`https://wa.me/${HOTEL_WHATSAPP}?text=${encodeURIComponent(waText)}`, '_blank', 'noopener');
+  }
+  $('supportForm').reset();
+  showToast(t('تم استلام طلب المساعدة ✓', 'Support request received ✓'));
+};
+
 $('checkoutForm').onsubmit = e => {
   e.preventDefault();
   const hasRooms = cart.some(x => x.kind === 'room');
@@ -825,6 +936,7 @@ $('checkoutForm').onsubmit = e => {
 document.addEventListener('click', e => {
   if (e.target.closest('[data-home]')){ goView('home'); return; }
   if (e.target.id === 'searchGoRest'){ renderTableControls(); goView('rest'); return; }
+  if (e.target.id === 'searchGoSupport'){ goView('support'); return; }
 
   const nt = e.target.closest('[data-nights]');
   if (nt){ const [id, d] = nt.dataset.nights.split(':'); roomNights[id] = +d; renderHotel(); return; }
