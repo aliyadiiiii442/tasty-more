@@ -211,7 +211,7 @@ footer{text-align:center;padding:26px 18px;color:var(--muted);border-top:1px sol
       <div>
         <span class="pill" id="heroBadge">فندق • مطعم</span>
         <h1 id="heroTitle">أهلاً بكم في <em>Tasty &amp; More</em></h1>
-        <p id="heroDesc">اختر بين قسم الفندق والغرف لاستعراض الأجنحة والأسعار بالعملة السودانية وحجز الغرفة بربع القيمة عبر بنكك، أو قسم المطعم لحجز طاولتك بسهولة.</p>
+        <p id="heroDesc">اختر بين قسم الفندق والغرف لاستعراض الأجنحة والأسعار بالعملة السودانية وحجز الغرفة بربع القيمة (25%) عبر بنكك، أو قسم المطعم لحجز طاولتك بسهولة.</p>
       </div>
       <div class="hero-art">🌿</div>
     </div>
@@ -357,7 +357,7 @@ footer{text-align:center;padding:26px 18px;color:var(--muted);border-top:1px sol
         <div class="terms-box">
           <div class="terms-title" id="termsTitle">⚠️ الشروط والأحكام قبل تأكيد الدفع</div>
           <p class="terms-text" id="termsText">
-            تنبيه مهم: المبلغ المدفوع (عربون ربع القيمة) لن يُسترد إطلاقًا إذا تم التأخر عن موعد الحجز المحدد. يرجى الحضور في الموعد أو التواصل مسبقًا.
+            تنبيه مهم: الفلوس المدفوعة (عربون ربع القيمة 25%) لن تُسترد إذا تم التأخر عن موعد الحجز المحدد. يرجى الالتزام بالحضور في الموعد.
           </p>
           <label class="agree-row" for="agreeTerms">
             <input type="checkbox" id="agreeTerms">
@@ -383,7 +383,7 @@ footer{text-align:center;padding:26px 18px;color:var(--muted);border-top:1px sol
   <button data-nav="cart"><span>🛎️</span><span id="navCart">حجوزاتي (<b id="navCartCount">0</b>)</span></button>
 </nav>
 
-<footer id="footerText">© 2026 Tasty &amp; More — فندق ومطعم (الدفع عبر بنكك • الجنيه السوداني)</footer>
+<footer id="footerText">© 2026 Tasty &amp; More — فندق ومطعم (بنكك 25% • الجنيه السوداني)</footer>
 
 <script>
 // === عدّل رقم حساب بنكك ورقم واتساب الفندق هنا ===
@@ -391,6 +391,10 @@ const BANKAK_ACCOUNT = '1234567';
 const HOTEL_PHONE_DISPLAY = '+249 91 234 5678';
 const HOTEL_WHATSAPP = '249912345678';
 const DEPOSIT_RATE = 0.25; // ربع القيمة (25%)
+
+if ('caches' in window){
+  caches.keys().then(keys => keys.forEach(k => { if (k !== 'tasty-more-v6') caches.delete(k); }));
+}
 
 function normalizeAr(str){
   return (str || '')
@@ -491,7 +495,7 @@ function renderHotel(){
       <div class="opts">${[1,2,3,5].map(d =>
         `<button class="chip ${n === d ? 'active' : ''}" data-nights="${r.id}:${d}">${d} ${t(d === 1 ? 'ليلة' : 'ليالٍ', d === 1 ? 'Night' : 'Nights')}</button>`
       ).join('')}</div>
-      <div class="price">${money(total)} <small style="font-weight:normal;color:var(--muted)">(${t('عربون ربع القيمة:','25% Deposit:')} ${money(dep)})</small></div>
+      <div class="price">${money(total)} <small style="font-weight:normal;color:var(--muted)">(${t('عربون ربع القيمة 25%:','25% Deposit:')} ${money(dep)})</small></div>
       <button class="btn primary" data-book="${r.id}">${t('احجز الغرفة الآن', 'Book Room Now')}</button>
     </article>`;
   }).join('');
@@ -668,7 +672,7 @@ function applyLang(){
   $('searchBtn').textContent = t('بحث', 'Search');
   $('heroBadge').textContent = t('فندق • مطعم', 'HOTEL • RESTAURANT');
   $('heroTitle').innerHTML = t('أهلاً بكم في <em>Tasty &amp; More</em>', 'Welcome to <em>Tasty &amp; More</em>');
-  $('heroDesc').textContent = t('اختر بين قسم الفندق والغرف لاستعراض الأجنحة والأسعار بالعملة السودانية وحجز الغرفة بربع القيمة عبر بنكك، أو قسم المطعم لحجز طاولتك بسهولة.', 'Choose Hotel & Rooms to view suites in SDG and book with a 25% Bankak deposit, or Restaurant to reserve your table.');
+  $('heroDesc').textContent = t('اختر بين قسم الفندق والغرف لاستعراض الأجنحة والأسعار بالعملة السودانية وحجز الغرفة بربع القيمة (25%) عبر بنكك، أو قسم المطعم لحجز طاولتك بسهولة.', 'Choose Hotel & Rooms to view suites in SDG and book with a 25% Bankak deposit, or Restaurant to reserve your table.');
   $('c1Title').textContent = t('الفندق والغرف', 'Hotel & Rooms');
   $('c1Desc').textContent = t('استعرض أشكال الغرف والأجنحة مع صورها وعدد الغرف ودورات المياه، واحجز بدفع ربع القيمة (25%) عبر بنكك.', 'Browse room styles with illustrations, room & bathroom counts, and book via 25% Bankak deposit.');
   $('c1Go').textContent = t('دخول إلى قسم الفندق ←', 'Open Hotel & Rooms →');
@@ -705,7 +709,7 @@ function applyLang(){
   $('txRef').placeholder = t('رقم العملية / الإشعار في بنكك (اختياري)', 'Bankak transaction / reference number (optional)');
   $('uploadLabel').textContent = t('📎 ارفع صورة إيصال التحويل أو الإشعار لتأكيد الحجز', '📎 Upload transfer receipt / screenshot to confirm');
   $('termsTitle').textContent = t('⚠️ الشروط والأحكام قبل تأكيد الدفع', '⚠️ Terms & Conditions Before Payment');
-  $('termsText').textContent = t('تنبيه مهم: المبلغ المدفوع (عربون ربع القيمة) لن يُسترد إطلاقًا إذا تم التأخر عن موعد الحجز المحدد. يرجى الحضور في الموعد أو التواصل مسبقًا.', 'Important Notice: The paid deposit (25%) is strictly non-refundable if you arrive late for your scheduled reservation time.');
+  $('termsText').textContent = t('تنبيه مهم: الفلوس المدفوعة (عربون ربع القيمة 25%) لن تُسترد إذا تم التأخر عن موعد الحجز المحدد. يرجى الالتزام بالحضور في الموعد.', 'Important Notice: The paid deposit (25%) is strictly non-refundable if you arrive late for your scheduled reservation time.');
   $('agreeLabel').textContent = t('موافق على الشروط والأحكام (الفلوس لن تُسترد إذا تم التأخر عن موعد الحجز)', 'I agree to the Terms & Conditions (deposit is non-refundable if late)');
   $('waConfirmBtn').textContent = t('💬 إرسال تفاصيل الحجز والإيصال عبر واتساب', '💬 Send booking & receipt on WhatsApp');
   $('custNotes').placeholder = t('ملاحظات إضافية (اختياري)', 'Additional notes (optional)');
@@ -715,7 +719,7 @@ function applyLang(){
   $('navHotel').textContent = t('الفندق', 'Hotel');
   $('navRest').textContent = t('المطعم', 'Restaurant');
   $('navCart').innerHTML = t('حجوزاتي (<b id="navCartCount">0</b>)', 'Bookings (<b id="navCartCount">0</b>)');
-  $('footerText').textContent = t('© 2026 Tasty & More — فندق ومطعم (الدفع عبر بنكك • الجنيه السوداني)', '© 2026 Tasty & More — Hotel & Restaurant (Bankak • SDG)');
+  $('footerText').textContent = t('© 2026 Tasty & More — فندق ومطعم (بنكك 25% • الجنيه السوداني)', '© 2026 Tasty & More — Hotel & Restaurant (Bankak 25% • SDG)');
 
   renderHotel();
   renderTableControls();
