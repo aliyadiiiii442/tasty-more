@@ -1,5 +1,8 @@
 
-<!DOCTYPE html>
+
+
+
+  <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
@@ -39,7 +42,7 @@ header{
   border-start-end-radius:12px;border-end-end-radius:12px;border-start-start-radius:0;border-end-start-radius:0
 }
 .actions{display:flex;gap:8px;align-items:center}
-.btn{background:var(--white);border:1px solid var(--line);color:var(--green);border-radius:11px;padding:9px 13px;cursor:pointer;font:inherit;transition:.16s}
+.btn{background:var(--white);border:1px solid var(--line);color:var(--green);border-radius:11px;padding:9px 13px;cursor:pointer;font:inherit;transition:.16s;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .btn.header-btn{background:#0a5c46;border-color:#267961;color:#fff}
 .btn.primary{background:linear-gradient(135deg,var(--green),var(--green2));border-color:var(--green);color:#fff;font-weight:bold}
 .btn.gold{background:linear-gradient(135deg,var(--gold-bright),var(--gold-green));border-color:var(--gold-green);color:#052e22;font-weight:bold}
@@ -112,13 +115,34 @@ main{max-width:1180px;margin:auto;padding:24px 18px 40px}
   font-weight:bold;text-align:center;color:var(--green);background:var(--bg);outline:none
 }
 .num-input:focus,.booking-panel select:focus,.booking-panel input:focus{border-color:var(--gold-green);background:var(--white)}
-.booking-panel select,.booking-panel input[type="date"],.booking-panel input[type="time"],.booking-panel input[type="text"],.booking-panel input[type="tel"]{
+.booking-panel select,.booking-panel input[type="date"],.booking-panel input[type="time"]{
   width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;font:inherit;outline:none;background:var(--bg);color:var(--ink)
 }
 .two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .summary-banner{
   background:var(--gold-soft);border:1px dashed var(--gold-green);border-radius:14px;padding:14px;
   color:var(--green);font-size:14px;line-height:1.8
+}
+
+.bankak-box{
+  background:linear-gradient(135deg,#ffffff,var(--gold-soft));border:2px solid var(--gold-green);
+  border-radius:18px;padding:18px;display:grid;gap:12px;margin:8px 0
+}
+.bankak-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.bankak-badge{
+  background:var(--green);color:var(--gold-bright);padding:5px 12px;border-radius:99px;font-size:13px;font-weight:bold
+}
+.acct-box{
+  background:var(--white);border:1px solid var(--line);border-radius:12px;padding:12px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap
+}
+.acct-num{font-size:20px;font-weight:900;color:var(--green);letter-spacing:1px;direction:ltr}
+.upload-box{
+  background:var(--white);border:2px dashed var(--gold-green);border-radius:12px;padding:14px;text-align:center
+}
+.upload-box input[type="file"]{width:100%;margin-top:8px;font:inherit}
+.receipt-preview{
+  max-width:100%;max-height:220px;border-radius:10px;border:1px solid var(--line);margin-top:10px;object-fit:contain
 }
 
 .empty{background:var(--white);border:1px dashed var(--gold-green);padding:32px;text-align:center;border-radius:16px;color:var(--muted)}
@@ -129,8 +153,8 @@ main{max-width:1180px;margin:auto;padding:24px 18px 40px}
 .qty{display:flex;align-items:center;gap:8px}
 .qty button{padding:5px 11px}
 .total-box{font-size:20px;font-weight:900;color:var(--green);margin:18px 0}
-.checkout{background:var(--white);border:1px solid var(--gold-green);border-radius:18px;padding:20px;max-width:540px;display:grid;gap:11px}
-.checkout input,.checkout textarea{
+.checkout{background:var(--white);border:1px solid var(--gold-green);border-radius:18px;padding:20px;max-width:580px;display:grid;gap:12px}
+.checkout input[type="text"],.checkout input[type="tel"],.checkout textarea{
   width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;font:inherit;outline:none;background:var(--bg);color:var(--ink)
 }
 .checkout input:focus,.checkout textarea:focus{border-color:var(--gold-green);background:var(--white)}
@@ -181,7 +205,7 @@ footer{text-align:center;padding:26px 18px;color:var(--muted);border-top:1px sol
       <div>
         <span class="pill" id="heroBadge">فندق • مطعم</span>
         <h1 id="heroTitle">أهلاً بكم في <em>Tasty &amp; More</em></h1>
-        <p id="heroDesc">اختر بين قسم الفندق والغرف لاستعراض الأجنحة والأسعار بالعملة السودانية، أو قسم المطعم لحجز طاولتك بسهولة.</p>
+        <p id="heroDesc">اختر بين قسم الفندق والغرف لاستعراض الأجنحة والأسعار بالعملة السودانية وحجز الغرفة بعربون عبر بنكك، أو قسم المطعم لحجز طاولتك بسهولة.</p>
       </div>
       <div class="hero-art">🌿</div>
     </div>
@@ -191,7 +215,7 @@ footer{text-align:center;padding:26px 18px;color:var(--muted);border-top:1px sol
         <div class="choice-num">1</div>
         <div class="choice-icon">🏨</div>
         <h2 id="c1Title">الفندق والغرف</h2>
-        <p id="c1Desc">استعرض أشكال الغرف والأجنحة مع صورها وعدد الغرف ودورات المياه والأسعار.</p>
+        <p id="c1Desc">استعرض أشكال الغرف والأجنحة مع صورها وعدد الغرف ودورات المياه، واحجز بدفع العربون عبر بنكك.</p>
         <div class="choice-go" id="c1Go">دخول إلى قسم الفندق ←</div>
       </div>
 
@@ -272,7 +296,7 @@ footer{text-align:center;padding:26px 18px;color:var(--muted);border-top:1px sol
     <div class="grid" id="searchGrid"></div>
   </section>
 
-  <!-- صفحة حجوزاتي -->
+  <!-- صفحة حجوزاتي + الدفع عبر بنكك -->
   <section id="cartView" class="hidden">
     <div class="page-bar">
       <button class="btn" id="backFromCart">← العودة</button>
@@ -284,10 +308,50 @@ footer{text-align:center;padding:26px 18px;color:var(--muted);border-top:1px sol
 
     <form id="checkoutForm" class="checkout hidden">
       <h3 id="checkoutTitle" style="margin:0;color:var(--green)">تأكيد الحجز</h3>
-      <input id="custName" required placeholder="الاسم الكامل">
-      <input id="custPhone" required type="tel" placeholder="رقم الهاتف">
+      <input id="custName" type="text" required placeholder="الاسم الكامل">
+      <input id="custPhone" type="tel" required placeholder="رقم الهاتف">
+
+      <!-- قسم التحويل عبر بنكك يظهر تلقائيًا عند حجز غرفة -->
+      <div id="bankakSection" class="bankak-box hidden">
+        <div class="bankak-head">
+          <strong id="bankakTitle" style="color:var(--green);font-size:17px">💳 طريقة التحويل: بنكك</strong>
+          <span class="bankak-badge" id="bankakBadge">بنكك (Bankak)</span>
+        </div>
+
+        <div class="muted" id="bankakDesc">لتأكيد حجز الغرفة، يرجى تحويل مبلغ العربون (الديبوزت) على حساب الفندق في بنكك:</div>
+
+        <div class="acct-box">
+          <div>
+            <div class="muted" id="acctLabel">رقم حساب الفندق في بنكك:</div>
+            <div class="acct-num" id="bankakAcctDisplay">1234567</div>
+            <div class="muted" id="acctOwner">اسم الحساب: فندق Tasty &amp; More</div>
+          </div>
+          <button type="button" class="btn gold" id="copyAcctBtn">نسخ الحساب</button>
+        </div>
+
+        <div class="summary-banner" id="depositBanner"></div>
+
+        <div class="acct-box">
+          <div>
+            <div class="muted" id="confirmNumLabel">📱 الرقم المكتوب بعد التحويل (لإرسال الإيصال وتأكيد الحجز):</div>
+            <div class="acct-num" id="confirmPhoneDisplay">+249 91 234 5678</div>
+          </div>
+          <button type="button" class="btn" id="copyPhoneBtn">نسخ الرقم</button>
+        </div>
+
+        <input id="txRef" type="text" placeholder="رقم العملية / الإشعار في بنكك (اختياري)">
+
+        <div class="upload-box">
+          <label for="receiptFile" id="uploadLabel" style="font-weight:bold;color:var(--green);display:block">📎 ارفع صورة إيصال التحويل أو الإشعار لتأكيد الحجز</label>
+          <input id="receiptFile" type="file" accept="image/*">
+          <img id="receiptPreview" class="receipt-preview hidden" alt="Receipt Preview">
+        </div>
+
+        <a id="waConfirmBtn" class="btn primary" target="_blank" rel="noopener">💬 إرسال تفاصيل الحجز والإيصال عبر واتساب</a>
+      </div>
+
       <textarea id="custNotes" rows="2" placeholder="ملاحظات إضافية (اختياري)"></textarea>
-      <button type="submit" class="btn primary" id="submitOrderBtn">تأكيد الحجز الآن ✓</button>
+      <button type="submit" class="btn gold" id="submitOrderBtn">تأكيد الحجز الآن ✓</button>
     </form>
   </section>
 </main>
@@ -301,9 +365,15 @@ footer{text-align:center;padding:26px 18px;color:var(--muted);border-top:1px sol
   <button data-nav="cart"><span>🛎️</span><span id="navCart">حجوزاتي (<b id="navCartCount">0</b>)</span></button>
 </nav>
 
-<footer id="footerText">© 2026 Tasty &amp; More — فندق ومطعم (العملة: الجنيه السوداني)</footer>
+<footer id="footerText">© 2026 Tasty &amp; More — فندق ومطعم (الدفع عبر بنكك • الجنيه السوداني)</footer>
 
 <script>
+// === عدّل رقم حساب بنكك ورقم واتساب الفندق هنا ===
+const BANKAK_ACCOUNT = '1234567';
+const HOTEL_PHONE_DISPLAY = '+249 91 234 5678';
+const HOTEL_WHATSAPP = '249912345678';
+const DEPOSIT_RATE = 0.5; // نسبة العربون (50%)
+
 function roomIllustration(variant){
   const palettes = {
     deluxe: ['#064e3b','#0d7a5c','#c4cf3a','#f7fae6'],
@@ -344,15 +414,18 @@ let currentView = 'home';
 let prevView = 'home';
 let cart = JSON.parse(localStorage.getItem('tm_cart') || '[]');
 let roomNights = {};
+let hasReceiptImage = false;
 let deferredPrompt = null;
 
 rooms.forEach(r => { roomNights[r.id] = 1; });
 
 const $ = id => document.getElementById(id);
 const t = (ar, en) => lang === 'ar' ? ar : en;
-const money = n => new Intl.NumberFormat(lang === 'ar' ? 'ar-SD' : 'en-US').format(n) + (lang === 'ar' ? ' ج.س' : ' SDG');
+const money = n => new Intl.NumberFormat(lang === 'ar' ? 'ar-SD' : 'en-US').format(Math.round(n)) + (lang === 'ar' ? ' ج.س' : ' SDG');
 
 $('tableDate').value = new Date().toISOString().split('T')[0];
+$('bankakAcctDisplay').textContent = BANKAK_ACCOUNT;
+$('confirmPhoneDisplay').textContent = HOTEL_PHONE_DISPLAY;
 
 function showToast(msg){
   const el = $('toast');
@@ -374,6 +447,8 @@ function goView(v){
 function renderHotel(){
   $('hotelGrid').innerHTML = rooms.map(r => {
     const n = roomNights[r.id] || 1;
+    const total = r.price * n;
+    const dep = Math.round(total * DEPOSIT_RATE);
     return `<article class="card">
       <div class="room-img">${roomIllustration(r.img)}</div>
       <h3>${t(r.ar, r.en)}</h3>
@@ -386,7 +461,7 @@ function renderHotel(){
       <div class="opts">${[1,2,3,5].map(d =>
         `<button class="chip ${n === d ? 'active' : ''}" data-nights="${r.id}:${d}">${d} ${t(d === 1 ? 'ليلة' : 'ليالٍ', d === 1 ? 'Night' : 'Nights')}</button>`
       ).join('')}</div>
-      <div class="price">${money(r.price * n)} <small style="font-weight:normal;color:var(--muted)">(${money(r.price)} / ${t('ليلة','night')})</small></div>
+      <div class="price">${money(total)} <small style="font-weight:normal;color:var(--muted)">(${t('عربون بنكك:','Bankak deposit:')} ${money(dep)})</small></div>
       <button class="btn primary" data-book="${r.id}">${t('احجز الغرفة الآن', 'Book Room Now')}</button>
     </article>`;
   }).join('');
@@ -425,7 +500,23 @@ function addRoomBooking(roomId){
   else cart.push({ kind:'room', id:roomId, nights, qty:1 });
   saveCart();
   renderCart();
-  showToast(t('تمت إضافة حجز الغرفة ✓', 'Room booking added ✓'));
+  showToast(t('تمت إضافة الغرفة — أكمل الدفع عبر بنكك', 'Room added — complete Bankak deposit'));
+  goView('cart');
+}
+
+function updateWhatsAppLink(roomTotal, deposit){
+  const name = $('custName').value.trim() || t('ضيف', 'Guest');
+  const phone = $('custPhone').value.trim() || '-';
+  const ref = $('txRef').value.trim() || '-';
+  const roomLines = cart.filter(x => x.kind === 'room').map(x => {
+    const r = rooms.find(rm => rm.id === x.id);
+    return `- ${t(r.ar, r.en)} (${x.nights} ${t('ليلة/ليالٍ','nights')}) × ${x.qty}`;
+  }).join('\n');
+  const msg = t(
+    `مرحبًا Tasty & More، أود تأكيد حجز الغرفة عبر بنكك:\nالاسم: ${name}\nالهاتف: ${phone}\nالغرف:\n${roomLines}\nالإجمالي: ${money(roomTotal)}\nالعربون المحوّل (بنكك): ${money(deposit)}\nرقم الإشعار/العملية: ${ref}\n(مرفق صورة إيصال بنكك)`,
+    `Hello Tasty & More, confirming room booking via Bankak:\nName: ${name}\nPhone: ${phone}\nRooms:\n${roomLines}\nTotal: ${money(roomTotal)}\nBankak Deposit: ${money(deposit)}\nRef: ${ref}\n(Receipt attached)`
+  );
+  $('waConfirmBtn').href = `https://wa.me/${HOTEL_WHATSAPP}?text=${encodeURIComponent(msg)}`;
 }
 
 function renderCart(){
@@ -438,12 +529,15 @@ function renderCart(){
   if (!cart.length){
     $('cartItems').innerHTML = `<div class="empty">${t('لا توجد حجوزات حاليًا.', 'No bookings yet.')}</div>`;
     $('cartTotal').textContent = '';
+    $('bankakSection').classList.add('hidden');
     return;
   }
 
   let total = 0;
+  let hasRooms = false;
   $('cartItems').innerHTML = cart.map((x, idx) => {
     if (x.kind === 'room'){
+      hasRooms = true;
       const r = rooms.find(rm => rm.id === x.id);
       if (!r) return '';
       const unit = r.price * x.nights;
@@ -478,9 +572,21 @@ function renderCart(){
     </div>`;
   }).join('');
 
-  $('cartTotal').textContent = total > 0
-    ? t('إجمالي حجز الغرف: ', 'Rooms Total: ') + money(total)
-    : t('حجز الطاولة مجاني بدون رسوم مسبقة', 'Table reservation has no upfront fee');
+  $('bankakSection').classList.toggle('hidden', !hasRooms);
+  $('receiptFile').required = hasRooms;
+
+  if (hasRooms){
+    const deposit = Math.round(total * DEPOSIT_RATE);
+    const remaining = total - deposit;
+    $('cartTotal').textContent = t('إجمالي حجز الغرف: ', 'Rooms Total: ') + money(total);
+    $('depositBanner').innerHTML = t(
+      `<strong>قيمة العربون المطلوب عبر بنكك (50%): <span style="font-size:17px">${money(deposit)}</span></strong><br>المتبقي عند الوصول للفندق: <b>${money(remaining)}</b>`,
+      `<strong>Required Bankak Deposit (50%): <span style="font-size:17px">${money(deposit)}</span></strong><br>Remaining upon check-in: <b>${money(remaining)}</b>`
+    );
+    updateWhatsAppLink(total, deposit);
+  } else {
+    $('cartTotal').textContent = t('حجز الطاولة مجاني بدون رسوم مسبقة', 'Table reservation has no upfront fee');
+  }
 }
 
 function runSearch(q){
@@ -524,9 +630,9 @@ function applyLang(){
   $('searchBtn').textContent = t('بحث', 'Search');
   $('heroBadge').textContent = t('فندق • مطعم', 'HOTEL • RESTAURANT');
   $('heroTitle').innerHTML = t('أهلاً بكم في <em>Tasty &amp; More</em>', 'Welcome to <em>Tasty &amp; More</em>');
-  $('heroDesc').textContent = t('اختر بين قسم الفندق والغرف لاستعراض الأجنحة والأسعار بالعملة السودانية، أو قسم المطعم لحجز طاولتك بسهولة.', 'Choose between Hotel & Rooms to browse suites and prices in SDG, or Restaurant to book your table.');
+  $('heroDesc').textContent = t('اختر بين قسم الفندق والغرف لاستعراض الأجنحة والأسعار بالعملة السودانية وحجز الغرفة بعربون عبر بنكك، أو قسم المطعم لحجز طاولتك بسهولة.', 'Choose Hotel & Rooms to view suites in SDG and book with a Bankak deposit, or Restaurant to reserve your table.');
   $('c1Title').textContent = t('الفندق والغرف', 'Hotel & Rooms');
-  $('c1Desc').textContent = t('استعرض أشكال الغرف والأجنحة مع صورها وعدد الغرف ودورات المياه والأسعار.', 'Browse room styles with illustrations, room & bathroom counts, and prices.');
+  $('c1Desc').textContent = t('استعرض أشكال الغرف والأجنحة مع صورها وعدد الغرف ودورات المياه، واحجز بدفع العربون عبر بنكك.', 'Browse room styles with illustrations, room & bathroom counts, and book via Bankak deposit.');
   $('c1Go').textContent = t('دخول إلى قسم الفندق ←', 'Open Hotel & Rooms →');
   $('c2Title').textContent = t('المطعم', 'Restaurant');
   $('c2Desc').textContent = t('احجز طاولتك واختر عدد الأشخاص وعدد الطاولات ومكان الجلسة والموعد المناسب.', 'Book your table by choosing guests count, tables count, seating & time.');
@@ -550,6 +656,17 @@ function applyLang(){
   $('checkoutTitle').textContent = t('تأكيد الحجز', 'Confirm Booking');
   $('custName').placeholder = t('الاسم الكامل', 'Full name');
   $('custPhone').placeholder = t('رقم الهاتف', 'Phone number');
+  $('bankakTitle').textContent = t('💳 طريقة التحويل: بنكك', '💳 Transfer Method: Bankak');
+  $('bankakBadge').textContent = t('بنكك (Bankak)', 'Bankak');
+  $('bankakDesc').textContent = t('لتأكيد حجز الغرفة، يرجى تحويل مبلغ العربون (الديبوزت) على حساب الفندق في بنكك:', 'To confirm your room booking, please transfer the deposit to the hotel Bankak account:');
+  $('acctLabel').textContent = t('رقم حساب الفندق في بنكك:', 'Hotel Bankak Account Number:');
+  $('acctOwner').textContent = t('اسم الحساب: فندق Tasty & More', 'Account Name: Tasty & More Hotel');
+  $('copyAcctBtn').textContent = t('نسخ الحساب', 'Copy Account');
+  $('confirmNumLabel').textContent = t('📱 الرقم المكتوب بعد التحويل (لإرسال الإيصال وتأكيد الحجز):', '📱 Confirmation Number (send receipt to confirm booking):');
+  $('copyPhoneBtn').textContent = t('نسخ الرقم', 'Copy Number');
+  $('txRef').placeholder = t('رقم العملية / الإشعار في بنكك (اختياري)', 'Bankak transaction / reference number (optional)');
+  $('uploadLabel').textContent = t('📎 ارفع صورة إيصال التحويل أو الإشعار لتأكيد الحجز', '📎 Upload transfer receipt / screenshot to confirm');
+  $('waConfirmBtn').textContent = t('💬 إرسال تفاصيل الحجز والإيصال عبر واتساب', '💬 Send booking & receipt on WhatsApp');
   $('custNotes').placeholder = t('ملاحظات إضافية (اختياري)', 'Additional notes (optional)');
   $('submitOrderBtn').textContent = t('تأكيد الحجز الآن ✓', 'Confirm Booking Now ✓');
 
@@ -557,7 +674,7 @@ function applyLang(){
   $('navHotel').textContent = t('الفندق', 'Hotel');
   $('navRest').textContent = t('المطعم', 'Restaurant');
   $('navCart').innerHTML = t('حجوزاتي (<b id="navCartCount">0</b>)', 'Bookings (<b id="navCartCount">0</b>)');
-  $('footerText').textContent = t('© 2026 Tasty & More — فندق ومطعم (العملة: الجنيه السوداني)', '© 2026 Tasty & More — Hotel & Restaurant (Currency: SDG)');
+  $('footerText').textContent = t('© 2026 Tasty & More — فندق ومطعم (الدفع عبر بنكك • الجنيه السوداني)', '© 2026 Tasty & More — Hotel & Restaurant (Bankak • SDG)');
 
   renderHotel();
   renderTableControls();
@@ -569,7 +686,11 @@ $('openHotelCard').onclick = () => { renderHotel(); goView('hotel'); };
 $('openRestCard').onclick = () => { renderTableControls(); goView('rest'); };
 $('cartBtn').onclick = () => { renderCart(); goView('cart'); };
 $('backFromCart').onclick = () => goView(prevView || 'home');
-$('clearCartBtn').onclick = () => { cart = []; saveCart(); renderCart(); };
+$('clearCartBtn').onclick = () => {
+  cart = []; saveCart(); hasReceiptImage = false;
+  $('receiptFile').value = ''; $('receiptPreview').classList.add('hidden');
+  renderCart();
+};
 $('langBtn').onclick = () => { lang = lang === 'ar' ? 'en' : 'ar'; localStorage.setItem('tm_lang', lang); applyLang(); };
 $('searchForm').onsubmit = e => { e.preventDefault(); runSearch($('searchInput').value); };
 
@@ -577,6 +698,30 @@ $('searchForm').onsubmit = e => { e.preventDefault(); runSearch($('searchInput')
   $(id).addEventListener('input', renderTableControls);
   $(id).addEventListener('change', renderTableControls);
 });
+
+['custName','custPhone','txRef'].forEach(id => {
+  $(id).addEventListener('input', () => renderCart());
+});
+
+$('copyAcctBtn').onclick = async () => {
+  try { await navigator.clipboard.writeText(BANKAK_ACCOUNT); showToast(t('تم نسخ رقم حساب بنكك ✓', 'Bankak account copied ✓')); } catch {}
+};
+$('copyPhoneBtn').onclick = async () => {
+  try { await navigator.clipboard.writeText(HOTEL_PHONE_DISPLAY); showToast(t('تم نسخ الرقم ✓', 'Number copied ✓')); } catch {}
+};
+
+$('receiptFile').onchange = e => {
+  const file = e.target.files?.[0];
+  if (!file){ hasReceiptImage = false; $('receiptPreview').classList.add('hidden'); return; }
+  const reader = new FileReader();
+  reader.onload = ev => {
+    hasReceiptImage = true;
+    $('receiptPreview').src = ev.target.result;
+    $('receiptPreview').classList.remove('hidden');
+    showToast(t('تم إرفاق صورة إيصال بنكك ✓', 'Bankak receipt attached ✓'));
+  };
+  reader.readAsDataURL(file);
+};
 
 $('tableForm').onsubmit = e => {
   e.preventDefault();
@@ -597,9 +742,23 @@ $('tableForm').onsubmit = e => {
 
 $('checkoutForm').onsubmit = e => {
   e.preventDefault();
+  const hasRooms = cart.some(x => x.kind === 'room');
+  if (hasRooms && !hasReceiptImage){
+    alert(t('يرجى رفع صورة إيصال التحويل أو الإشعار من بنكك لتأكيد حجز الغرفة.', 'Please upload your Bankak transfer receipt image to confirm the room booking.'));
+    return;
+  }
   const name = $('custName').value.trim();
-  alert(t(`أهلاً بك يا ${name}! تم تسجيل حجزك التجريبي في Tasty & More بنجاح.`, `Welcome, ${name}! Your demo booking at Tasty & More has been received.`));
-  cart = []; saveCart(); $('checkoutForm').reset(); renderCart(); goView('home');
+  alert(t(
+    hasRooms
+      ? `شكرًا لك يا ${name}! تم استلام بيانات الحجز وصورة إيصال بنكك بنجاح (نسخة تجريبية). للمتابعة الفورية يمكنك إرسالها عبر زر واتساب.`
+      : `أهلاً بك يا ${name}! تم تسجيل حجز الطاولة في Tasty & More بنجاح.`,
+    hasRooms
+      ? `Thank you, ${name}! Your booking and Bankak receipt were received (Demo). You can also send them directly via WhatsApp.`
+      : `Welcome, ${name}! Your table booking at Tasty & More has been recorded.`
+  ));
+  cart = []; saveCart(); hasReceiptImage = false;
+  $('checkoutForm').reset(); $('receiptPreview').classList.add('hidden');
+  renderCart(); goView('home');
 };
 
 document.addEventListener('click', e => {
@@ -648,3 +807,7 @@ applyLang();
 </script>
 </body>
 </html>
+
+
+  
+    
