@@ -11,13 +11,16 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="logo.png">
 <link rel="apple-touch-icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#f4faf6;--white:#ffffff;--green:#064e3b;--green2:#047857;--emerald:#10b981;
   --gold-green:#9ca824;--gold-bright:#c4cf3a;--gold-soft:#f7fae6;--ink:#0b261d;--muted:#4d6b5f;--line:#d5e7dc
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',Tahoma,Arial,sans-serif;padding-bottom:calc(78px + env(safe-area-inset-bottom))}
 header{
   position:sticky;top:0;z-index:10;background:linear-gradient(90deg,#053b2c,#064e3b);
   border-bottom:3px solid var(--gold-green);color:#fff;box-shadow:0 4px 18px #052e2230
@@ -193,24 +196,74 @@ footer{text-align:center;padding:26px 18px;color:var(--muted);border-top:1px sol
   .bottom-nav{display:flex}
 }
 </style>
+
+<!-- تنسيق اللون الذهبي البارز والكتابة الفخمة -->
 <style>
-:root{color-scheme:dark}
-*,*::before,*::after,::placeholder{color:#d4af37!important}
-::placeholder{opacity:.75}
-body,.search input,.num-input,.booking-panel select,.booking-panel input,
+:root{
+  color-scheme:dark;
+  --gold-text:#f7d560;
+  --gold-bright:#ffe47a;
+  --gold-border:#d4af37;
+}
+body{
+  font-family:'Cairo',Tahoma,Arial,sans-serif !important;
+  background:#020604 !important;
+  color:var(--gold-text) !important;
+  -webkit-font-smoothing:antialiased;
+}
+*,*::before,*::after{
+  color:var(--gold-text) !important;
+  text-shadow:0 1px 4px rgba(0,0,0,0.85);
+}
+h1,h2,h3,.logo span,.price,.acct-num,.total-box,.choice-go,.bankak-badge,strong,b{
+  color:var(--gold-bright) !important;
+  font-weight:800 !important;
+  text-shadow:0 2px 10px rgba(0,0,0,0.95), 0 0 12px rgba(255,220,90,0.28) !important;
+}
+.hero h1 em{
+  color:#fff1a8 !important;
+  text-shadow:0 0 16px rgba(255,228,122,0.55), 0 2px 8px #000 !important;
+}
+.muted,.faq-item span,.terms-text{
+  color:#ebd078 !important;
+  font-weight:600 !important;
+  line-height:1.8 !important;
+}
+::placeholder{
+  color:rgba(247,213,96,0.65) !important;
+  opacity:1 !important;
+}
+.search input,.num-input,.booking-panel select,.booking-panel input,
 .support-card input,.support-card select,.support-card textarea,
 .checkout input,.checkout textarea,.chip,.faq-item,.agree-row,option{
-  background:#000!important}
+  background:#050b08 !important;
+  border-color:#9e8226 !important;
+  font-weight:700 !important;
+}
 header,footer,.bottom-nav,.choice-card,.card,.booking-panel,.support-card,
 .checkout,.cart-row,.empty,.acct-box,.upload-box,.bankak-box,.terms-box,
 .summary-banner,.toast{
-  background:#063b2a!important}
+  background:linear-gradient(160deg,#063b2a,#031f16) !important;
+  border-color:var(--gold-border) !important;
+}
 .btn,.btn.header-btn,.btn.primary,.btn.gold,.search button,.pill,
 .spec-pill,.choice-num,.bankak-badge,.chip.active{
-  background:#0b5a3f!important;border-color:#d4af37!important}
+  background:linear-gradient(135deg,#0d6647,#073f2c) !important;
+  border:1.5px solid var(--gold-bright) !important;
+  color:var(--gold-bright) !important;
+  font-weight:800 !important;
+  box-shadow:0 3px 12px rgba(212,175,55,0.18);
+}
+.btn:hover,.chip.active{
+  background:linear-gradient(135deg,#117a56,#0a4f38) !important;
+  box-shadow:0 0 14px rgba(255,228,122,0.35) !important;
+}
 .hero{
-  background:linear-gradient(135deg,rgba(0,0,0,.9),rgba(6,59,42,.88)),url('logo.png') center/cover no-repeat!important}
-</style></head>
+  background:linear-gradient(135deg,rgba(0,0,0,0.88),rgba(4,45,32,0.9)),url('logo.png') center/cover no-repeat !important;
+  border-color:var(--gold-bright) !important;
+}
+</style>
+</head>
 <body>
 <header>
   <div class="top">
@@ -471,7 +524,7 @@ const HOTEL_WHATSAPP = '249912345678';
 const DEPOSIT_RATE = 0.25; // ربع القيمة (25%)
 
 if ('caches' in window){
-  caches.keys().then(keys => keys.forEach(k => { if (k !== 'tasty-more-v8') caches.delete(k); }));
+  caches.keys().then(keys => keys.forEach(k => { if (k !== 'tasty-more-v9') caches.delete(k); }));
 }
 
 function normalizeAr(str){
