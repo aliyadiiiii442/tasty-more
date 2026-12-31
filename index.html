@@ -193,7 +193,24 @@ footer{text-align:center;padding:26px 18px;color:var(--muted);border-top:1px sol
   .bottom-nav{display:flex}
 }
 </style>
-</head>
+<style>
+:root{color-scheme:dark}
+*,*::before,*::after,::placeholder{color:#d4af37!important}
+::placeholder{opacity:.75}
+body,.search input,.num-input,.booking-panel select,.booking-panel input,
+.support-card input,.support-card select,.support-card textarea,
+.checkout input,.checkout textarea,.chip,.faq-item,.agree-row,option{
+  background:#000!important}
+header,footer,.bottom-nav,.choice-card,.card,.booking-panel,.support-card,
+.checkout,.cart-row,.empty,.acct-box,.upload-box,.bankak-box,.terms-box,
+.summary-banner,.toast{
+  background:#063b2a!important}
+.btn,.btn.header-btn,.btn.primary,.btn.gold,.search button,.pill,
+.spec-pill,.choice-num,.bankak-badge,.chip.active{
+  background:#0b5a3f!important;border-color:#d4af37!important}
+.hero{
+  background:linear-gradient(135deg,rgba(0,0,0,.9),rgba(6,59,42,.88)),url('logo.png') center/cover no-repeat!important}
+</style></head>
 <body>
 <header>
   <div class="top">
