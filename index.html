@@ -1,263 +1,1077 @@
-```html
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Tasty & More</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#064e3b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Tasty & More">
+<title>Tasty &amp; More | فندق ومطعم</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&display=swap" rel="stylesheet">
 <style>
-
-/* GENERAL SETTINGS */
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+:root{
+  --bg:#f4faf6;--white:#ffffff;--green:#064e3b;--green2:#047857;--emerald:#10b981;
+  --gold-green:#9ca824;--gold-bright:#c4cf3a;--gold-soft:#f7fae6;--ink:#0b261d;--muted:#4d6b5f;--line:#d5e7dc
 }
-
-html {
-    scroll-behavior: smooth;
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',Tahoma,Arial,sans-serif;padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+header{
+  position:sticky;top:0;z-index:10;background:linear-gradient(90deg,#053b2c,#064e3b);
+  border-bottom:3px solid var(--gold-green);color:#fff;box-shadow:0 4px 18px #052e2230
 }
-
-body {
-    font-family: Arial, sans-serif;
-    background: #111;
-    color: white;
+.top{max-width:1180px;margin:auto;padding:12px 18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.logo{font-size:20px;font-weight:900;color:#fff;cursor:pointer;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.logo-badge{
+  width:42px;height:42px;border-radius:12px;border:2px solid var(--gold-bright);overflow:hidden;
+  background:#042a15;display:grid;place-items:center;flex-shrink:0
 }
-
-/* HERO SECTION */
-
-.hero {
-    position: relative;
-    width: 100%;
-    height: 100vh;
-    min-height: 500px;
-    overflow: hidden;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
+.logo-badge img{width:100%;height:100%;object-fit:cover;display:block}
+.logo small{display:block;font-size:10px;color:var(--gold-bright);letter-spacing:2px;font-weight:bold}
+.search{flex:1;min-width:180px;display:flex}
+.search input{
+  width:100%;background:#ffffff;border:1px solid var(--gold-green);padding:11px 12px;color:var(--ink);outline:none;font:inherit;
+  border-start-start-radius:12px;border-end-start-radius:12px;border-start-end-radius:0;border-end-end-radius:0
 }
-
-.hero-video {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    z-index: 0;
+.search button{
+  border:0;background:linear-gradient(135deg,var(--gold-bright),var(--gold-green));color:#052e22;padding:0 18px;cursor:pointer;font:inherit;font-weight:bold;
+  border-start-end-radius:12px;border-end-end-radius:12px;border-start-start-radius:0;border-end-start-radius:0
 }
-
-.overlay {
-    position: absolute;
-    inset: 0;
-    background: rgba(0,0,0,0.45);
-    z-index: 1;
+.actions{display:flex;gap:8px;align-items:center}
+.btn{background:var(--white);border:1px solid var(--line);color:var(--green);border-radius:11px;padding:9px 12px;cursor:pointer;font:inherit;transition:.16s;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.btn.header-btn{background:#0a5c46;border-color:#267961;color:#fff}
+.btn.primary{background:linear-gradient(135deg,var(--green),var(--green2));border-color:var(--green);color:#fff;font-weight:bold}
+.btn.gold{background:linear-gradient(135deg,var(--gold-bright),var(--gold-green));border-color:var(--gold-green);color:#052e22;font-weight:bold}
+.btn:hover{border-color:var(--gold-green);transform:translateY(-1px)}
+main{max-width:1180px;margin:auto;padding:24px 18px 40px}
+ 
+.hero{
+  background:linear-gradient(135deg,rgba(4,42,21,0.88) 0%,rgba(6,78,59,0.84) 65%,rgba(94,120,30,0.82) 100%),url('logo.png') center/cover no-repeat;
+  border:2px solid var(--gold-green);border-radius:24px;padding:34px;color:#fff;
+  display:flex;align-items:center;justify-content:space-between;gap:20px;box-shadow:0 12px 30px #064e3b25
 }
-
-.hero-content {
-    position: relative;
-    z-index: 2;
-    padding: 20px;
+.hero h1{font-size:clamp(26px,4.2vw,42px);margin:10px 0 10px}
+.hero h1 em{color:var(--gold-bright);font-style:normal}
+.hero p{color:#e2f3ea;line-height:1.8;max-width:560px;margin:0}
+.hero-art{
+  background:#042a15;border:2px solid var(--gold-bright);border-radius:24px;padding:6px;
+  box-shadow:0 10px 26px #00000040;flex-shrink:0
 }
-
-.hero-content h1 {
-    font-size: 65px;
-    font-weight: bold;
-    letter-spacing: 3px;
-    text-shadow: 2px 2px 15px black;
+.hero-art img{width:130px;height:130px;border-radius:18px;object-fit:cover;display:block}
+.pill{display:inline-block;background:#c4cf3a2b;color:var(--gold-bright);border:1px solid var(--gold-bright);padding:5px 12px;border-radius:99px;font-size:12px;font-weight:bold}
+ 
+.main-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:26px}
+.choice-card{
+  background:var(--white);border:2px solid var(--line);border-radius:22px;padding:30px 24px;cursor:pointer;
+  transition:.2s;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden;
+  box-shadow:0 8px 24px #064e3b10
 }
-
-.hero-content p {
-    font-size: 22px;
-    margin-top: 15px;
+.choice-card::before{content:"";position:absolute;top:0;inset-inline:0;height:6px;background:linear-gradient(90deg,var(--green),var(--gold-bright))}
+.choice-card:hover{border-color:var(--gold-green);transform:translateY(-4px);box-shadow:0 14px 30px #064e3b1c}
+.choice-num{
+  width:34px;height:34px;border-radius:50%;background:var(--gold-soft);border:1px solid var(--gold-green);
+  color:var(--green);display:grid;place-items:center;font-weight:900;font-size:15px
 }
-
-.hero-button {
-    display: inline-block;
-    margin-top: 30px;
-    padding: 14px 35px;
-    background: #e63946;
-    color: white;
-    text-decoration: none;
-    border-radius: 30px;
-    font-size: 17px;
-    transition: 0.3s;
+.choice-icon{font-size:54px;margin:4px 0}
+.choice-card h2{margin:0;color:var(--green);font-size:24px}
+.choice-card p{margin:0;color:var(--muted);line-height:1.7;font-size:14px}
+.choice-go{margin-top:auto;padding-top:10px;color:#6c7a10;font-weight:bold;font-size:14px}
+ 
+.page-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.page-bar h2{margin:0;color:var(--green);font-size:26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:18px}
+.card{
+  background:var(--white);border:1px solid var(--line);border-radius:18px;padding:15px;
+  display:flex;flex-direction:column;transition:.18s;box-shadow:0 6px 18px #064e3b09
 }
-
-.hero-button:hover {
-    background: #b71c2c;
-    transform: scale(1.05);
+.card:hover{border-color:var(--gold-green);transform:translateY(-2px)}
+.room-img{
+  width:100%;height:170px;border-radius:14px;overflow:hidden;border:1px solid var(--line);margin-bottom:12px;
+  background:linear-gradient(145deg,#e6f5ec,#f5f8de)
 }
-
-/* VIDEO GALLERY */
-
-.gallery {
-    padding: 65px 5%;
-    background: #111;
+.room-img svg{width:100%;height:100%;display:block}
+.specs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.spec-pill{
+  background:var(--gold-soft);border:1px solid #dce59b;color:var(--green);
+  padding:4px 10px;border-radius:99px;font-size:12px;font-weight:bold
 }
-
-.gallery h2 {
-    text-align: center;
-    font-size: 38px;
-    margin-bottom: 15px;
+.card h3{margin:4px 0 6px;font-size:18px;color:var(--green)}
+.muted{color:var(--muted);font-size:13px;line-height:1.65}
+.price{color:#6a7810;font-weight:900;font-size:18px;margin:10px 0}
+.opts{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--muted);border-radius:8px;padding:6px 12px;font-size:13px;cursor:pointer;font-family:inherit}
+.chip.active{background:var(--gold-soft);border-color:var(--gold-green);color:var(--green);font-weight:bold}
+.card .btn{width:100%;margin-top:auto}
+ 
+.booking-panel,.support-card{
+  background:var(--white);border:2px solid var(--gold-green);border-radius:22px;padding:24px;max-width:640px;
+  box-shadow:0 10px 28px #064e3b12;display:grid;gap:14px
 }
-
-.gallery-description {
-    text-align: center;
-    color: #ccc;
-    margin-bottom: 35px;
-    font-size: 17px;
+.field-group{display:grid;gap:8px}
+.field-group label{font-weight:bold;color:var(--green);font-size:15px}
+.counter-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.num-input{
+  width:110px;border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;
+  font-weight:bold;text-align:center;color:var(--green);background:var(--bg);outline:none
 }
-
-.video-container {
-    display: flex;
-    flex-direction: row;
-    gap: 25px;
-    width: 100%;
+.num-input:focus,.booking-panel select:focus,.booking-panel input:focus,.support-card input:focus,.support-card select:focus,.support-card textarea:focus{border-color:var(--gold-green);background:var(--white)}
+.booking-panel select,.booking-panel input[type="date"],.booking-panel input[type="time"],
+.support-card input,.support-card select,.support-card textarea{
+  width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;font:inherit;outline:none;background:var(--bg);color:var(--ink)
 }
-
-.video-box {
-    width: 50%;
-    overflow: hidden;
-    border-radius: 15px;
-    background: #222;
-    box-shadow: 0 5px 25px rgba(0,0,0,0.5);
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.summary-banner{
+  background:var(--gold-soft);border:1px dashed var(--gold-green);border-radius:14px;padding:14px;
+  color:var(--green);font-size:14px;line-height:1.8
 }
-
-.video-box video {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    display: block;
-    object-fit: cover;
+.faq-item{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.faq-item strong{color:var(--green);display:block;margin-bottom:4px}
+ 
+.bankak-box{
+  background:linear-gradient(135deg,#ffffff,var(--gold-soft));border:2px solid var(--gold-green);
+  border-radius:18px;padding:18px;display:grid;gap:12px;margin:8px 0
 }
-
-/* FOOTER */
-
-footer {
-    background: #080808;
-    padding: 25px;
-    text-align: center;
-    color: #aaa;
-    font-size: 14px;
+.bankak-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.bankak-badge{
+  background:var(--green);color:var(--gold-bright);padding:5px 12px;border-radius:99px;font-size:13px;font-weight:bold
 }
-
-/* MOBILE RESPONSIVE */
-
-@media (max-width: 768px) {
-
-    .hero-content h1 {
-        font-size: 38px;
-    }
-
-    .hero-content p {
-        font-size: 17px;
-    }
-
-    .gallery h2 {
-        font-size: 28px;
-    }
-
-    .video-container {
-        flex-direction: column;
-    }
-
-    .video-box {
-        width: 100%;
-    }
-
+.acct-box{
+  background:var(--white);border:1px solid var(--line);border-radius:12px;padding:12px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap
 }
-
+.acct-num{font-size:20px;font-weight:900;color:var(--green);letter-spacing:1px;direction:ltr}
+.upload-box{
+  background:var(--white);border:2px dashed var(--gold-green);border-radius:12px;padding:14px;text-align:center
+}
+.upload-box input[type="file"]{width:100%;margin-top:8px;font:inherit}
+.receipt-preview{
+  max-width:100%;max-height:220px;border-radius:10px;border:1px solid var(--line);margin-top:10px;object-fit:contain
+}
+.terms-box{
+  background:#fff8eb;border:2px solid #d97706;border-radius:14px;padding:14px;display:grid;gap:10px
+}
+.terms-title{color:#92400e;font-weight:bold;font-size:15px}
+.terms-text{color:#78350f;font-size:13px;line-height:1.75;margin:0}
+.agree-row{
+  display:flex;align-items:flex-start;gap:10px;cursor:pointer;background:#fff;padding:10px 12px;
+  border-radius:10px;border:1px solid #fcd34d;font-weight:bold;color:var(--ink);font-size:14px
+}
+.agree-row input{width:20px;height:20px;margin-top:2px;accent-color:var(--green);cursor:pointer;flex-shrink:0}
+ 
+.empty{background:var(--white);border:1px dashed var(--gold-green);padding:32px;text-align:center;border-radius:16px;color:var(--muted)}
+.cart-row{
+  background:var(--white);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;
+  display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap
+}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{padding:5px 11px}
+.total-box{font-size:20px;font-weight:900;color:var(--green);margin:18px 0}
+.checkout{background:var(--white);border:1px solid var(--gold-green);border-radius:18px;padding:20px;max-width:580px;display:grid;gap:12px}
+.checkout input[type="text"],.checkout input[type="tel"],.checkout textarea{
+  width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;font:inherit;outline:none;background:var(--bg);color:var(--ink)
+}
+.checkout input:focus,.checkout textarea:focus{border-color:var(--gold-green);background:var(--white)}
+.toast{
+  position:fixed;bottom:86px;left:50%;transform:translateX(-50%);background:var(--green);color:var(--gold-bright);font-weight:bold;
+  padding:10px 18px;border-radius:99px;z-index:40;font-size:13px;border:1px solid var(--gold-bright);box-shadow:0 8px 24px #0004
+}
+.bottom-nav{
+  display:none;position:fixed;bottom:0;inset-inline:0;z-index:20;background:#fffffffa;border-top:2px solid var(--gold-green);
+  padding:8px 4px calc(8px + env(safe-area-inset-bottom));justify-content:space-around
+}
+.bottom-nav button{background:none;border:0;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;cursor:pointer;font:inherit}
+.bottom-nav button.active{color:var(--green);font-weight:bold}
+footer{text-align:center;padding:26px 18px;color:var(--muted);border-top:1px solid var(--line);margin-top:40px;font-size:13px}
+.hidden{display:none!important}
+@media(max-width:650px){
+  .top{gap:10px}.logo{flex:1;font-size:17px}.search{order:3;flex-basis:100%}
+  .hero{padding:24px;flex-direction:column-reverse;align-items:flex-start}
+  .hero-art img{width:96px;height:96px}
+  .two-col{grid-template-columns:1fr}
+  .bottom-nav{display:flex}
+}
+</style>
+ 
+<!-- تنسيق اللون الذهبي البارز والكتابة الفخمة -->
+<style>
+:root{
+  color-scheme:dark;
+  --gold-text:#f7d560;
+  --gold-bright:#ffe47a;
+  --gold-border:#d4af37;
+}
+body{
+  font-family:'Cairo',Tahoma,Arial,sans-serif !important;
+  background:#020604 !important;
+  color:var(--gold-text) !important;
+  -webkit-font-smoothing:antialiased;
+}
+*,*::before,*::after{
+  color:var(--gold-text) !important;
+  text-shadow:0 1px 4px rgba(0,0,0,0.85);
+}
+h1,h2,h3,.logo span,.price,.acct-num,.total-box,.choice-go,.bankak-badge,strong,b{
+  color:var(--gold-bright) !important;
+  font-weight:800 !important;
+  text-shadow:0 2px 10px rgba(0,0,0,0.95), 0 0 12px rgba(255,220,90,0.28) !important;
+}
+.hero h1 em{
+  color:#fff1a8 !important;
+  text-shadow:0 0 16px rgba(255,228,122,0.55), 0 2px 8px #000 !important;
+}
+.muted,.faq-item span,.terms-text{
+  color:#ebd078 !important;
+  font-weight:600 !important;
+  line-height:1.8 !important;
+}
+::placeholder{
+  color:rgba(247,213,96,0.65) !important;
+  opacity:1 !important;
+}
+.search input,.num-input,.booking-panel select,.booking-panel input,
+.support-card input,.support-card select,.support-card textarea,
+.checkout input,.checkout textarea,.chip,.faq-item,.agree-row,option{
+  background:#050b08 !important;
+  border-color:#9e8226 !important;
+  font-weight:700 !important;
+}
+header,footer,.bottom-nav,.choice-card,.card,.booking-panel,.support-card,
+.checkout,.cart-row,.empty,.acct-box,.upload-box,.bankak-box,.terms-box,
+.summary-banner,.toast{
+  background:linear-gradient(160deg,#063b2a,#031f16) !important;
+  border-color:var(--gold-border) !important;
+}
+.btn,.btn.header-btn,.btn.primary,.btn.gold,.search button,.pill,
+.spec-pill,.choice-num,.bankak-badge,.chip.active{
+  background:linear-gradient(135deg,#0d6647,#073f2c) !important;
+  border:1.5px solid var(--gold-bright) !important;
+  color:var(--gold-bright) !important;
+  font-weight:800 !important;
+  box-shadow:0 3px 12px rgba(212,175,55,0.18);
+}
+.btn:hover,.chip.active{
+  background:linear-gradient(135deg,#117a56,#0a4f38) !important;
+  box-shadow:0 0 14px rgba(255,228,122,0.35) !important;
+}
+.hero{
+  background:linear-gradient(135deg,rgba(0,0,0,0.88),rgba(4,45,32,0.9)),url('logo.png') center/cover no-repeat !important;
+  border-color:var(--gold-bright) !important;
+}
+</style>
+<!-- خلفية الفيديو -->
+<style>
+#bgVideo{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;pointer-events:none}
+#bgShade{position:fixed;inset:0;background:rgba(2,6,4,.55);z-index:-1;pointer-events:none}
+.hero{background:rgba(3,25,17,.45) !important}
 </style>
 </head>
-
 <body>
-
-<!-- MAIN BACKGROUND VIDEO -->
-
-<section class="hero">
-
-    <video class="hero-video"
-           autoplay
-           muted
-           loop
-           playsinline
-           preload="auto">
-
-        <source src="video1.mp4" type="video/mp4">
-
-    </video>
-
-    <div class="overlay"></div>
-
-    <div class="hero-content">
-
-        <h1>TASTY & MORE</h1>
-
-        <p>Discover the Taste. Enjoy the Moment.</p>
-
-        <a href="#gallery" class="hero-button">
-            Discover More
-        </a>
-
+<video id="bgVideo" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+  <source src="tasty-bg.mp4" type="video/mp4">
+</video>
+<div id="bgShade"></div>
+<script>
+(function(){
+  var v=document.getElementById('bgVideo');
+  function play(){ v.muted=true; var p=v.play(); if(p) p.catch(function(){}); }
+  play();
+  document.addEventListener('touchstart',play,{once:true});
+  document.addEventListener('click',play,{once:true});
+})();
+</script>
+<header>
+  <div class="top">
+    <div class="logo" id="logoBtn">
+      <span class="logo-badge"><img src="logo.png" alt="Tasty & More" onerror="this.style.display='none'"></span>
+      <div><span>Tasty &amp; More</span><small id="brandSub">HOTEL • RESTAURANT</small></div>
     </div>
-
-</section>
-
-
-<!-- SECOND AND THIRD VIDEOS -->
-
-<section class="gallery" id="gallery">
-
-    <h2>Discover Tasty & More</h2>
-
-    <p class="gallery-description">
-        Experience Tasty & More
-    </p>
-
-    <div class="video-container">
-
-        <!-- VIDEO 2 -->
-
-        <div class="video-box">
-
-            <video autoplay muted loop playsinline controls>
-
-                <source src="video2.mp4" type="video/mp4">
-
-            </video>
-
-        </div>
-
-
-        <!-- VIDEO 3 -->
-
-        <div class="video-box">
-
-            <video autoplay muted loop playsinline controls>
-
-                <source src="video3.mp4" type="video/mp4">
-
-            </video>
-
-        </div>
-
+    <form class="search" id="searchForm">
+      <input id="searchInput" placeholder="ابحث عن غرفة أو جناح أو حجز طاولة..." aria-label="Search">
+      <button id="searchBtn" type="submit">بحث</button>
+    </form>
+    <div class="actions">
+      <button class="btn header-btn" id="supportBtn">💬 الدعم</button>
+      <button class="btn header-btn hidden" id="installBtn">📲 تثبيت</button>
+      <button class="btn header-btn" id="langBtn">EN</button>
+      <button class="btn gold" id="cartBtn">🛎️ <span id="cartCount">0</span></button>
     </div>
-
-</section>
-
-
-<!-- FOOTER -->
-
-<footer>
-
-    <p>© 2027 Tasty & More. All Rights Reserved.</p>
-
-</footer>
-
+  </div>
+</header>
+ 
+<main>
+  <!-- الصفحة الرئيسية: خياران فقط -->
+  <section id="homeView">
+    <div class="hero">
+      <div>
+        <span class="pill" id="heroBadge">فندق • مطعم</span>
+        <h1 id="heroTitle">أهلاً بكم في <em>Tasty &amp; More</em></h1>
+        <p id="heroDesc">اختر بين قسم الفندق والغرف لاستعراض الأجنحة والأسعار بالعملة السودانية وحجز الغرفة بربع القيمة (25%) عبر بنكك، أو قسم المطعم لحجز طاولتك بسهولة.</p>
+      </div>
+      <div class="hero-art"><img src="logo.png" alt="Tasty & More" onerror="this.outerHTML='🌿'"></div>
+    </div>
+ 
+    <div class="main-choices">
+      <div class="choice-card" id="openHotelCard">
+        <div class="choice-num">1</div>
+        <div class="choice-icon">🏨</div>
+        <h2 id="c1Title">الفندق والغرف</h2>
+        <p id="c1Desc">استعرض أشكال الغرف والأجنحة مع صورها وعدد الغرف ودورات المياه، واحجز بدفع ربع القيمة (25%) عبر بنكك.</p>
+        <div class="choice-go" id="c1Go">دخول إلى قسم الفندق ←</div>
+      </div>
+ 
+      <div class="choice-card" id="openRestCard">
+        <div class="choice-num">2</div>
+        <div class="choice-icon">🍽️</div>
+        <h2 id="c2Title">المطعم</h2>
+        <p id="c2Desc">احجز طاولتك واختر عدد الأشخاص وعدد الطاولات ومكان الجلسة والموعد المناسب.</p>
+        <div class="choice-go" id="c2Go">حجز طاولة في المطعم ←</div>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- صفحة الفندق والغرف -->
+  <section id="hotelView" class="hidden">
+    <div class="page-bar">
+      <button class="btn" data-home>← الرئيسية</button>
+      <h2 id="hotelPageTitle">الفندق والغرف</h2>
+    </div>
+    <div class="grid" id="hotelGrid"></div>
+  </section>
+ 
+  <!-- صفحة المطعم: حجز طاولة -->
+  <section id="restView" class="hidden">
+    <div class="page-bar">
+      <button class="btn" data-home>← الرئيسية</button>
+      <h2 id="restPageTitle">حجز طاولة في المطعم</h2>
+    </div>
+ 
+    <form class="booking-panel" id="tableForm">
+      <div class="field-group">
+        <label id="lblPeople">👥 عدد الأشخاص</label>
+        <div class="counter-row">
+          <div class="opts" id="peopleChips"></div>
+          <input class="num-input" id="peopleInput" type="number" min="1" max="50" value="2">
+        </div>
+      </div>
+ 
+      <div class="field-group">
+        <label id="lblTables">🪑 عدد الطاولات</label>
+        <div class="counter-row">
+          <div class="opts" id="tableChips"></div>
+          <input class="num-input" id="tablesInput" type="number" min="1" max="20" value="1">
+        </div>
+      </div>
+ 
+      <div class="field-group">
+        <label for="seatingArea" id="lblSeating">🌿 مكان الجلسة</label>
+        <select id="seatingArea">
+          <option value="garden" id="optGarden">الجلسات الخارجية الخضراء</option>
+          <option value="indoor" id="optIndoor">الصالة الداخلية</option>
+        </select>
+      </div>
+ 
+      <div class="two-col">
+        <div class="field-group">
+          <label for="tableDate" id="lblDate">📅 التاريخ</label>
+          <input id="tableDate" type="date" required>
+        </div>
+        <div class="field-group">
+          <label for="tableTime" id="lblTime">⏰ الوقت</label>
+          <input id="tableTime" type="time" value="20:00" required>
+        </div>
+      </div>
+ 
+      <div class="summary-banner" id="tableSummary"></div>
+ 
+      <button type="submit" class="btn gold" id="bookTableBtn">إضافة حجز الطاولة إلى حجوزاتي ✓</button>
+    </form>
+  </section>
+ 
+  <!-- صفحة الدعم والمساعدة -->
+  <section id="supportView" class="hidden">
+    <div class="page-bar">
+      <button class="btn" data-home>← الرئيسية</button>
+      <h2 id="supportPageTitle">الدعم والمساعدة</h2>
+    </div>
+ 
+    <div class="grid" style="align-items:start">
+      <div class="support-card">
+        <h3 id="supDirectTitle" style="margin:0;color:var(--green)">📞 تواصل مباشر مع خدمة العملاء</h3>
+        <div class="acct-box">
+          <div>
+            <div class="muted" id="supPhoneLabel">رقم الدعم والحجوزات:</div>
+            <div class="acct-num" id="supPhoneDisplay">+249 91 234 5678</div>
+          </div>
+          <a class="btn gold" id="callSupportBtn" href="tel:+249912345678">📞 اتصال</a>
+        </div>
+        <a class="btn primary" id="waSupportBtn" target="_blank" rel="noopener">💬 محادثة فورية عبر واتساب</a>
+ 
+        <h3 id="faqTitle" style="margin:8px 0 0;color:var(--green)">❓ أسئلة شائعة</h3>
+        <div class="faq-item">
+          <strong id="faq1Q">كيف أؤكد حجز الغرفة عبر بنكك؟</strong>
+          <span class="muted" id="faq1A">اختر الغرفة وعدد الليالي، ثم حوّل ربع القيمة (25%) على حساب بنكك الظاهر وارفع صورة الإيصال مع الموافقة على الشروط.</span>
+        </div>
+        <div class="faq-item">
+          <strong id="faq2Q">هل يُسترد العربون عند التأخر؟</strong>
+          <span class="muted" id="faq2A">حسب شروط الفندق، مبلغ العربون (25%) لا يُسترد في حال التأخر عن موعد الحجز المحدد.</span>
+        </div>
+        <div class="faq-item">
+          <strong id="faq3Q">هل حجز الطاولة في المطعم برسوم؟</strong>
+          <span class="muted" id="faq3A">لا، حجز الطاولة مجاني بالكامل، فقط حدد عدد الأشخاص وعدد الطاولات والموعد.</span>
+        </div>
+      </div>
+ 
+      <form class="support-card" id="supportForm">
+        <h3 id="supFormTitle" style="margin:0;color:var(--green)">✉️ أرسل استفسارك أو طلب مساعدة</h3>
+        <input id="supName" type="text" required placeholder="الاسم الكامل">
+        <input id="supPhone" type="tel" required placeholder="رقم الهاتف">
+        <select id="supTopic">
+          <option value="room" id="topRoom">استفسار عن حجز غرفة</option>
+          <option value="bankak" id="topBankak">مساعدة في التحويل عبر بنكك</option>
+          <option value="table" id="topTable">استفسار عن حجز طاولة مطعم</option>
+          <option value="other" id="topOther">ملاحظة أو شكوى أخرى</option>
+        </select>
+        <textarea id="supMsg" rows="4" required placeholder="اكتب رسالتك أو مشكلتك هنا..."></textarea>
+        <button type="submit" class="btn gold" id="supSubmitBtn">إرسال إلى الدعم ✓</button>
+      </form>
+    </div>
+  </section>
+ 
+  <!-- صفحة نتائج البحث -->
+  <section id="searchView" class="hidden">
+    <div class="page-bar">
+      <button class="btn" data-home>← الرئيسية</button>
+      <h2 id="searchPageTitle">نتائج البحث</h2>
+    </div>
+    <div class="grid" id="searchGrid"></div>
+  </section>
+ 
+  <!-- صفحة حجوزاتي + الدفع عبر بنكك + الشروط والأحكام -->
+  <section id="cartView" class="hidden">
+    <div class="page-bar">
+      <button class="btn" id="backFromCart">← العودة</button>
+      <button class="btn hidden" id="clearCartBtn">إفراغ الحجوزات</button>
+    </div>
+    <h2 id="cartTitle" style="color:var(--green);margin-top:0">حجوزاتي</h2>
+    <div id="cartItems"></div>
+    <div class="total-box" id="cartTotal"></div>
+ 
+    <form id="checkoutForm" class="checkout hidden">
+      <h3 id="checkoutTitle" style="margin:0;color:var(--green)">تأكيد الحجز</h3>
+      <input id="custName" type="text" required placeholder="الاسم الكامل">
+      <input id="custPhone" type="tel" required placeholder="رقم الهاتف">
+ 
+      <!-- قسم التحويل عبر بنكك يظهر تلقائيًا عند حجز غرفة -->
+      <div id="bankakSection" class="bankak-box hidden">
+        <div class="bankak-head">
+          <strong id="bankakTitle" style="color:var(--green);font-size:17px">💳 طريقة التحويل: بنكك</strong>
+          <span class="bankak-badge" id="bankakBadge">بنكك (Bankak)</span>
+        </div>
+ 
+        <div class="muted" id="bankakDesc">لتأكيد حجز الغرفة، يرجى تحويل ربع قيمة الحجز (25% ديبوزت) على حساب الفندق في بنكك:</div>
+ 
+        <div class="acct-box">
+          <div>
+            <div class="muted" id="acctLabel">رقم حساب الفندق في بنكك:</div>
+            <div class="acct-num" id="bankakAcctDisplay">1234567</div>
+            <div class="muted" id="acctOwner">اسم الحساب: فندق Tasty &amp; More</div>
+          </div>
+          <button type="button" class="btn gold" id="copyAcctBtn">نسخ الحساب</button>
+        </div>
+ 
+        <div class="summary-banner" id="depositBanner"></div>
+ 
+        <div class="acct-box">
+          <div>
+            <div class="muted" id="confirmNumLabel">📱 الرقم المكتوب بعد التحويل (لإرسال الإيصال وتأكيد الحجز):</div>
+            <div class="acct-num" id="confirmPhoneDisplay">+249 91 234 5678</div>
+          </div>
+          <button type="button" class="btn" id="copyPhoneBtn">نسخ الرقم</button>
+        </div>
+ 
+        <input id="txRef" type="text" placeholder="رقم العملية / الإشعار في بنكك (اختياري)">
+ 
+        <div class="upload-box">
+          <label for="receiptFile" id="uploadLabel" style="font-weight:bold;color:var(--green);display:block">📎 ارفع صورة إيصال التحويل أو الإشعار لتأكيد الحجز</label>
+          <input id="receiptFile" type="file" accept="image/*">
+          <img id="receiptPreview" class="receipt-preview hidden" alt="Receipt Preview">
+        </div>
+ 
+        <!-- الشروط والأحكام + خانة موافق -->
+        <div class="terms-box">
+          <div class="terms-title" id="termsTitle">⚠️ الشروط والأحكام قبل تأكيد الدفع</div>
+          <p class="terms-text" id="termsText">
+            تنبيه مهم: الفلوس المدفوعة (عربون ربع القيمة 25%) لن تُسترد إذا تم التأخر عن موعد الحجز المحدد. يرجى الالتزام بالحضور في الموعد.
+          </p>
+          <label class="agree-row" for="agreeTerms">
+            <input type="checkbox" id="agreeTerms">
+            <span id="agreeLabel">موافق على الشروط والأحكام (الفلوس لن تُسترد إذا تم التأخر عن موعد الحجز)</span>
+          </label>
+        </div>
+ 
+        <a id="waConfirmBtn" class="btn primary" target="_blank" rel="noopener">💬 إرسال تفاصيل الحجز والإيصال عبر واتساب</a>
+      </div>
+ 
+      <textarea id="custNotes" rows="2" placeholder="ملاحظات إضافية (اختياري)"></textarea>
+      <button type="submit" class="btn gold" id="submitOrderBtn">تأكيد الحجز الآن ✓</button>
+    </form>
+  </section>
+</main>
+ 
+<div id="toast" class="toast hidden"></div>
+ 
+<nav class="bottom-nav" id="bottomNav">
+  <button data-nav="home" class="active"><span>🏠</span><span id="navHome">الرئيسية</span></button>
+  <button data-nav="hotel"><span>🏨</span><span id="navHotel">الفندق</span></button>
+  <button data-nav="rest"><span>🍽️</span><span id="navRest">المطعم</span></button>
+  <button data-nav="support"><span>💬</span><span id="navSupport">الدعم</span></button>
+  <button data-nav="cart"><span>🛎️</span><span id="navCart">حجوزاتي (<b id="navCartCount">0</b>)</span></button>
+</nav>
+ 
+<footer id="footerText">© 2026 Tasty &amp; More — فندق ومطعم (بنكك 25% • الجنيه السوداني)</footer>
+ 
+<script>
+// === عدّل رقم حساب بنكك ورقم واتساب الفندق هنا ===
+const BANKAK_ACCOUNT = '1234567';
+const HOTEL_PHONE_DISPLAY = '+249 91 234 5678';
+const HOTEL_WHATSAPP = '249912345678';
+const DEPOSIT_RATE = 0.25; // ربع القيمة (25%)
+ 
+if ('caches' in window){
+  caches.keys().then(keys => keys.forEach(k => { if (k !== 'tasty-more-v9') caches.delete(k); }));
+}
+ 
+function normalizeAr(str){
+  return (str || '')
+    .toLowerCase()
+    .replace(/[\u064B-\u065F\u0670]/g, '')
+    .replace(/[أإآ]/g, 'ا')
+    .replace(/ة/g, 'ه')
+    .replace(/ى/g, 'ي')
+    .replace(/ؤ/g, 'و')
+    .replace(/ئ/g, 'ي')
+    .trim();
+}
+ 
+function roomIllustration(variant){
+  const palettes = {
+    deluxe: ['#064e3b','#0d7a5c','#c4cf3a','#f7fae6'],
+    exec:   ['#043927','#9ca824','#e8ef8a','#ffffff'],
+    family: ['#065f46','#10b981','#c4cf3a','#eefaf2'],
+    royal:  ['#032b1f','#7a8a16','#d9e24c','#f9fbe7']
+  };
+  const [dark, mid, gold, light] = palettes[variant] || palettes.deluxe;
+  return `<svg viewBox="0 0 360 190" xmlns="http://www.w3.org/2000/svg">
+    <rect width="360" height="190" fill="${light}"/>
+    <rect x="0" y="138" width="360" height="52" fill="${dark}" opacity=".14"/>
+    <rect x="26" y="22" width="96" height="68" rx="8" fill="#ffffff" stroke="${gold}" stroke-width="3"/>
+    <line x1="74" y1="22" x2="74" y2="90" stroke="${gold}" stroke-width="2"/>
+    <circle cx="52" cy="46" r="10" fill="${gold}" opacity=".7"/>
+    <rect x="255" y="26" width="76" height="52" rx="6" fill="${dark}" opacity=".12" stroke="${mid}" stroke-width="2"/>
+    <rect x="135" y="68" width="150" height="44" rx="10" fill="${dark}"/>
+    <rect x="147" y="76" width="56" height="22" rx="6" fill="#ffffff"/>
+    <rect x="215" y="76" width="56" height="22" rx="6" fill="#ffffff"/>
+    <rect x="122" y="102" width="176" height="42" rx="10" fill="${mid}"/>
+    <rect x="122" y="120" width="176" height="24" rx="6" fill="${gold}"/>
+    <rect x="78" y="108" width="34" height="36" rx="5" fill="${dark}"/>
+    <polygon points="84,84 106,84 112,100 78,100" fill="${gold}"/>
+    <rect x="93" y="100" width="4" height="8" fill="${dark}"/>
+    <circle cx="318" cy="128" r="14" fill="${mid}"/>
+    <rect x="313" y="136" width="10" height="12" rx="2" fill="${gold}"/>
+  </svg>`;
+}
+ 
+const rooms = [
+  { id:'rm1', img:'deluxe', ar:'غرفة ديلوكس فندقية', en:'Deluxe Hotel Room', shapeAr:'غرفة مفردة/مزدوجة أنيقة', shapeEn:'Elegant Single/Double Style', roomsAr:'1 غرفة نوم', roomsEn:'1 Bedroom', bathsAr:'1 دورة مياه', bathsEn:'1 Bathroom', descAr:'تصميم هادئ مع شرفة وإفطار مجاني وخدمة غرف 24 ساعة.', descEn:'Calm design with balcony, free breakfast & 24h room service.', price:85000, tags:'فندق غرف غرفة سرير ديلوكس مزدوجة مفردة حمام دورة مياه hotel room' },
+  { id:'rm2', img:'exec', ar:'جناح تنفيذي ذهبي', en:'Golden Executive Suite', shapeAr:'جناح بصالة استقبال خاصة', shapeEn:'Suite with Private Lounge', roomsAr:'2 غرفة (نوم + صالة)', roomsEn:'2 Rooms (Bedroom + Lounge)', bathsAr:'2 دورة مياه', bathsEn:'2 Bathrooms', descAr:'مساحة واسعة لرجال الأعمال والضيوف مع مكتب وإطلالة مميزة.', descEn:'Spacious layout for guests & business with desk and great view.', price:145000, tags:'فندق غرف جناح سويت صالة ذهبي تنفيذي مكتب hotel suite' },
+  { id:'rm3', img:'family', ar:'جناح عائلي كبير', en:'Large Family Suite', shapeAr:'غرفتان متصلتان للعائلات', shapeEn:'Connected Family Layout', roomsAr:'3 غرف (2 نوم + صالة)', roomsEn:'3 Rooms (2 Beds + Lounge)', bathsAr:'2 دورة مياه', bathsEn:'2 Bathrooms', descAr:'مثالي للعائلات مع مطبخ تحضيري صغير ودخول مجاني للمسبح.', descEn:'Ideal for families with kitchenette and complimentary pool access.', price:195000, tags:'فندق غرف جناح عائلي كبير مسبح مطبخ hotel family suite' },
+  { id:'rm4', img:'royal', ar:'الجناح الملكي الأخضر', en:'Royal Emerald Suite', shapeAr:'جناح بانورامي فاخر', shapeEn:'Luxury Panoramic Suite', roomsAr:'4 غرف (3 نوم + مجلس)', roomsEn:'4 Rooms (3 Beds + Hall)', bathsAr:'3 دورات مياه', bathsEn:'3 Bathrooms', descAr:'أرقى أجنحة الفندق بمساحة رحبة وإطلالة كاملة وضيافة VIP.', descEn:'Top luxury suite with full panoramic view and VIP hospitality.', price:260000, tags:'فندق غرف جناح ملكي اخضر فاخر مجلس بانوراما hotel royal suite' }
+];
+ 
+let lang = localStorage.getItem('tm_lang') || 'ar';
+let currentView = 'home';
+let prevView = 'home';
+let cart = JSON.parse(localStorage.getItem('tm_cart') || '[]');
+let roomNights = {};
+let hasReceiptImage = false;
+let deferredPrompt = null;
+ 
+rooms.forEach(r => { roomNights[r.id] = 1; });
+ 
+const $ = id => document.getElementById(id);
+const t = (ar, en) => lang === 'ar' ? ar : en;
+const money = n => new Intl.NumberFormat(lang === 'ar' ? 'ar-SD' : 'en-US').format(Math.round(n)) + (lang === 'ar' ? ' ج.س' : ' SDG');
+ 
+$('tableDate').value = new Date().toISOString().split('T')[0];
+$('bankakAcctDisplay').textContent = BANKAK_ACCOUNT;
+$('confirmPhoneDisplay').textContent = HOTEL_PHONE_DISPLAY;
+$('supPhoneDisplay').textContent = HOTEL_PHONE_DISPLAY;
+$('callSupportBtn').href = `tel:+${HOTEL_WHATSAPP}`;
+$('waSupportBtn').href = `https://wa.me/${HOTEL_WHATSAPP}`;
+ 
+function showToast(msg){
+  const el = $('toast');
+  el.textContent = msg;
+  el.classList.remove('hidden');
+  clearTimeout(showToast.t);
+  showToast.t = setTimeout(() => el.classList.add('hidden'), 1800);
+}
+ 
+function goView(v){
+  if (v !== 'cart') prevView = v;
+  currentView = v;
+  ['homeView','hotelView','restView','supportView','searchView','cartView'].forEach(id => $(id).classList.add('hidden'));
+  $(v + 'View').classList.remove('hidden');
+  document.querySelectorAll('#bottomNav [data-nav]').forEach(b => b.classList.toggle('active', b.dataset.nav === v));
+  window.scrollTo(0, 0);
+}
+ 
+function renderHotel(){
+  $('hotelGrid').innerHTML = rooms.map(r => {
+    const n = roomNights[r.id] || 1;
+    const total = r.price * n;
+    const dep = Math.round(total * DEPOSIT_RATE);
+    return `<article class="card">
+      <div class="room-img">${roomIllustration(r.img)}</div>
+      <h3>${t(r.ar, r.en)}</h3>
+      <div class="muted">${t(r.shapeAr, r.shapeEn)}</div>
+      <div class="specs">
+        <span class="spec-pill">🛏️ ${t(r.roomsAr, r.roomsEn)}</span>
+        <span class="spec-pill">🚿 ${t(r.bathsAr, r.bathsEn)}</span>
+      </div>
+      <div class="muted">${t(r.descAr, r.descEn)}</div>
+      <div class="opts">${[1,2,3,5].map(d =>
+        `<button class="chip ${n === d ? 'active' : ''}" data-nights="${r.id}:${d}">${d} ${t(d === 1 ? 'ليلة' : 'ليالٍ', d === 1 ? 'Night' : 'Nights')}</button>`
+      ).join('')}</div>
+      <div class="price">${money(total)} <small style="font-weight:normal;color:var(--muted)">(${t('عربون ربع القيمة 25%:','25% Deposit:')} ${money(dep)})</small></div>
+      <button class="btn primary" data-book="${r.id}">${t('احجز الغرفة الآن', 'Book Room Now')}</button>
+    </article>`;
+  }).join('');
+}
+ 
+function renderTableControls(){
+  const pVal = +$('peopleInput').value || 1;
+  const tVal = +$('tablesInput').value || 1;
+  $('peopleChips').innerHTML = [1,2,4,6,8,10].map(n =>
+    `<button type="button" class="chip ${pVal === n ? 'active' : ''}" data-people="${n}">${n}</button>`
+  ).join('');
+  $('tableChips').innerHTML = [1,2,3,4,5].map(n =>
+    `<button type="button" class="chip ${tVal === n ? 'active' : ''}" data-tables="${n}">${n}</button>`
+  ).join('');
+ 
+  const seat = $('seatingArea').value === 'garden'
+    ? t('الجلسات الخارجية الخضراء', 'Outdoor Green Garden')
+    : t('الصالة الداخلية', 'Indoor Hall');
+  const d = $('tableDate').value || '';
+  const tm = $('tableTime').value || '';
+ 
+  $('tableSummary').innerHTML = t(
+    `<strong>ملخص حجز الطاولة:</strong><br>عدد الأشخاص: <b>${pVal}</b> • عدد الطاولات: <b>${tVal}</b><br>الجلسة: <b>${seat}</b> • الموعد: <b>${d} (${tm})</b>`,
+    `<strong>Table Booking Summary:</strong><br>Guests: <b>${pVal}</b> • Tables: <b>${tVal}</b><br>Seating: <b>${seat}</b> • Time: <b>${d} (${tm})</b>`
+  );
+}
+ 
+function saveCart(){ localStorage.setItem('tm_cart', JSON.stringify(cart)); }
+ 
+function addRoomBooking(roomId){
+  const r = rooms.find(x => x.id === roomId);
+  if (!r) return;
+  const nights = roomNights[roomId] || 1;
+  const existing = cart.find(x => x.kind === 'room' && x.id === roomId && x.nights === nights);
+  if (existing) existing.qty += 1;
+  else cart.push({ kind:'room', id:roomId, nights, qty:1 });
+  saveCart();
+  renderCart();
+  showToast(t('تمت إضافة الغرفة — أكمل الدفع عبر بنكك', 'Room added — complete Bankak deposit'));
+  goView('cart');
+}
+ 
+function updateWhatsAppLink(roomTotal, deposit){
+  const name = $('custName').value.trim() || t('ضيف', 'Guest');
+  const phone = $('custPhone').value.trim() || '-';
+  const ref = $('txRef').value.trim() || '-';
+  const roomLines = cart.filter(x => x.kind === 'room').map(x => {
+    const r = rooms.find(rm => rm.id === x.id);
+    return `- ${t(r.ar, r.en)} (${x.nights} ${t('ليلة/ليالٍ','nights')}) × ${x.qty}`;
+  }).join('\n');
+  const msg = t(
+    `مرحبًا Tasty & More، أود تأكيد حجز الغرفة عبر بنكك:\nالاسم: ${name}\nالهاتف: ${phone}\nالغرف:\n${roomLines}\nالإجمالي: ${money(roomTotal)}\nالعربون المحوّل (25% بنكك): ${money(deposit)}\nرقم الإشعار/العملية: ${ref}\nأوافق على الشروط والأحكام (عدم استرداد المبلغ عند التأخر عن موعد الحجز).`,
+    `Hello Tasty & More, confirming room booking via Bankak:\nName: ${name}\nPhone: ${phone}\nRooms:\n${roomLines}\nTotal: ${money(roomTotal)}\nBankak Deposit (25%): ${money(deposit)}\nRef: ${ref}\nI agree to the terms (non-refundable if late).`
+  );
+  $('waConfirmBtn').href = `https://wa.me/${HOTEL_WHATSAPP}?text=${encodeURIComponent(msg)}`;
+}
+ 
+function renderCart(){
+  const count = cart.reduce((s, x) => s + (x.qty || 1), 0);
+  $('cartCount').textContent = count;
+  $('navCartCount').textContent = count;
+  $('clearCartBtn').classList.toggle('hidden', !cart.length);
+  $('checkoutForm').classList.toggle('hidden', !cart.length);
+ 
+  if (!cart.length){
+    $('cartItems').innerHTML = `<div class="empty">${t('لا توجد حجوزات حاليًا.', 'No bookings yet.')}</div>`;
+    $('cartTotal').textContent = '';
+    $('bankakSection').classList.add('hidden');
+    return;
+  }
+ 
+  let total = 0;
+  let hasRooms = false;
+  $('cartItems').innerHTML = cart.map((x, idx) => {
+    if (x.kind === 'room'){
+      hasRooms = true;
+      const r = rooms.find(rm => rm.id === x.id);
+      if (!r) return '';
+      const unit = r.price * x.nights;
+      const sub = unit * x.qty;
+      total += sub;
+      return `<div class="cart-row">
+        <div>
+          <div><strong>🏨 ${t(r.ar, r.en)}</strong></div>
+          <div class="muted">${x.nights} ${t(x.nights === 1 ? 'ليلة' : 'ليالٍ', x.nights === 1 ? 'Night' : 'Nights')} • ${t(r.roomsAr, r.roomsEn)} • ${t(r.bathsAr, r.bathsEn)}</div>
+          <div class="muted">${money(unit)} × ${x.qty} = <strong>${money(sub)}</strong></div>
+        </div>
+        <div class="qty">
+          <button class="btn" data-dec="${idx}">-</button>
+          <strong>${x.qty}</strong>
+          <button class="btn" data-inc="${idx}">+</button>
+          <button class="btn" data-rem="${idx}">✕</button>
+        </div>
+      </div>`;
+    }
+    const seatLabel = x.seating === 'garden'
+      ? t('الجلسات الخارجية الخضراء', 'Outdoor Green Garden')
+      : t('الصالة الداخلية', 'Indoor Hall');
+    return `<div class="cart-row">
+      <div>
+        <div><strong>🍽️ ${t('حجز طاولة في المطعم', 'Restaurant Table Booking')}</strong></div>
+        <div class="muted">${t('عدد الأشخاص:', 'Guests:')} <b>${x.people}</b> • ${t('عدد الطاولات:', 'Tables:')} <b>${x.tables}</b></div>
+        <div class="muted">${seatLabel} • ${x.date} (${x.time})</div>
+      </div>
+      <div class="qty">
+        <button class="btn" data-rem="${idx}">✕</button>
+      </div>
+    </div>`;
+  }).join('');
+ 
+  $('bankakSection').classList.toggle('hidden', !hasRooms);
+ 
+  if (hasRooms){
+    const deposit = Math.round(total * DEPOSIT_RATE);
+    const remaining = total - deposit;
+    $('cartTotal').textContent = t('إجمالي حجز الغرف: ', 'Rooms Total: ') + money(total);
+    $('depositBanner').innerHTML = t(
+      `<strong>قيمة العربون المطلوب عبر بنكك (ربع القيمة 25%): <span style="font-size:17px">${money(deposit)}</span></strong><br>المتبقي عند الوصول للفندق: <b>${money(remaining)}</b>`,
+      `<strong>Required Bankak Deposit (25% Quarter): <span style="font-size:17px">${money(deposit)}</span></strong><br>Remaining upon check-in: <b>${money(remaining)}</b>`
+    );
+    updateWhatsAppLink(total, deposit);
+  } else {
+    $('cartTotal').textContent = t('حجز الطاولة مجاني بدون رسوم مسبقة', 'Table reservation has no upfront fee');
+  }
+}
+ 
+function runSearch(q){
+  const raw = (q || '').trim();
+  if (!raw){
+    showToast(t('اكتب كلمة للبحث...', 'Type a search word...'));
+    $('searchInput').focus();
+    return;
+  }
+  const words = normalizeAr(raw).split(/\s+/).filter(Boolean);
+ 
+  const matchedRooms = rooms.filter(r => {
+    const hay = normalizeAr([r.ar, r.en, r.shapeAr, r.shapeEn, r.descAr, r.descEn, r.roomsAr, r.bathsAr, r.tags].join(' '));
+    return words.some(w => hay.includes(w));
+  });
+ 
+  const tableHay = normalizeAr('طاولة طاولات مطعم جلسة خارجية داخلية اشخاص غداء عشاء حجز طاوله restaurant table booking dinner lunch seating guests');
+  const tableMatch = words.some(w => tableHay.includes(w));
+ 
+  const supportHay = normalizeAr('دعم مساعدة تواصل اتصال شكوى استفسار بنكك رقم هاتف support help contact');
+  const supportMatch = words.some(w => supportHay.includes(w));
+ 
+  $('searchPageTitle').textContent = t(`نتائج البحث: "${raw}"`, `Search Results: "${raw}"`);
+  let html = matchedRooms.map(r => `<article class="card">
+    <div class="room-img">${roomIllustration(r.img)}</div>
+    <h3>${t(r.ar, r.en)}</h3>
+    <div class="muted">${t(r.shapeAr, r.shapeEn)}</div>
+    <div class="specs"><span class="spec-pill">🛏️ ${t(r.roomsAr, r.roomsEn)}</span><span class="spec-pill">🚿 ${t(r.bathsAr, r.bathsEn)}</span></div>
+    <div class="price">${money(r.price)} / ${t('ليلة','night')}</div>
+    <button class="btn primary" data-book="${r.id}">${t('احجز الغرفة الآن', 'Book Room Now')}</button>
+  </article>`).join('');
+ 
+  if (tableMatch){
+    html += `<article class="card">
+      <div class="choice-icon">🍽️</div>
+      <h3>${t('حجز طاولة في المطعم', 'Restaurant Table Booking')}</h3>
+      <div class="muted">${t('اختر عدد الأشخاص وعدد الطاولات والموعد المناسب.', 'Choose number of guests, tables, and preferred time.')}</div>
+      <button class="btn gold" style="margin-top:14px" id="searchGoRest">${t('الانتقال لحجز الطاولة', 'Go to Table Booking')}</button>
+    </article>`;
+  }
+ 
+  if (supportMatch){
+    html += `<article class="card">
+      <div class="choice-icon">💬</div>
+      <h3>${t('الدعم والمساعدة', 'Support & Help')}</h3>
+      <div class="muted">${t('تواصل معنا مباشرة أو أرسل استفسارك لفريق الدعم.', 'Contact us directly or send your inquiry to support.')}</div>
+      <button class="btn primary" style="margin-top:14px" id="searchGoSupport">${t('فتح صفحة الدعم', 'Open Support')}</button>
+    </article>`;
+  }
+ 
+  $('searchGrid').innerHTML = html || `<div class="empty">${t('لم نعثر على نتائج مطابقة. جرّب كلمات مثل: ديلوكس، جناح، غرفة، مطعم، طاولة، دعم.', 'No matching results found. Try: deluxe, suite, room, restaurant, table, support.')}</div>`;
+  goView('search');
+}
+ 
+function applyLang(){
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.title = t('Tasty & More | فندق ومطعم', 'Tasty & More | Hotel & Restaurant');
+  $('langBtn').textContent = lang === 'ar' ? 'EN' : 'عربي';
+  $('supportBtn').textContent = t('💬 الدعم', '💬 Support');
+  $('installBtn').textContent = t('📲 تثبيت', '📲 Install');
+  $('searchInput').placeholder = t('ابحث عن غرفة أو جناح أو حجز طاولة...', 'Search rooms, suites, or table...');
+  $('searchBtn').textContent = t('بحث', 'Search');
+  $('heroBadge').textContent = t('فندق • مطعم', 'HOTEL • RESTAURANT');
+  $('heroTitle').innerHTML = t('أهلاً بكم في <em>Tasty &amp; More</em>', 'Welcome to <em>Tasty &amp; More</em>');
+  $('heroDesc').textContent = t('اختر بين قسم الفندق والغرف لاستعراض الأجنحة والأسعار بالعملة السودانية وحجز الغرفة بربع القيمة (25%) عبر بنكك، أو قسم المطعم لحجز طاولتك بسهولة.', 'Choose Hotel & Rooms to view suites in SDG and book with a 25% Bankak deposit, or Restaurant to reserve your table.');
+  $('c1Title').textContent = t('الفندق والغرف', 'Hotel & Rooms');
+  $('c1Desc').textContent = t('استعرض أشكال الغرف والأجنحة مع صورها وعدد الغرف ودورات المياه، واحجز بدفع ربع القيمة (25%) عبر بنكك.', 'Browse room styles with illustrations, room & bathroom counts, and book via 25% Bankak deposit.');
+  $('c1Go').textContent = t('دخول إلى قسم الفندق ←', 'Open Hotel & Rooms →');
+  $('c2Title').textContent = t('المطعم', 'Restaurant');
+  $('c2Desc').textContent = t('احجز طاولتك واختر عدد الأشخاص وعدد الطاولات ومكان الجلسة والموعد المناسب.', 'Book your table by choosing guests count, tables count, seating & time.');
+  $('c2Go').textContent = t('حجز طاولة في المطعم ←', 'Book a Table →');
+ 
+  document.querySelectorAll('[data-home]').forEach(b => { b.textContent = t('← الرئيسية', '← Home'); });
+  $('hotelPageTitle').textContent = t('الفندق والغرف', 'Hotel & Rooms');
+  $('restPageTitle').textContent = t('حجز طاولة في المطعم', 'Restaurant Table Booking');
+  $('lblPeople').textContent = t('👥 عدد الأشخاص', '👥 Number of Guests');
+  $('lblTables').textContent = t('🪑 عدد الطاولات', '🪑 Number of Tables');
+  $('lblSeating').textContent = t('🌿 مكان الجلسة', '🌿 Seating Area');
+  $('optGarden').textContent = t('الجلسات الخارجية الخضراء', 'Outdoor Green Garden');
+  $('optIndoor').textContent = t('الصالة الداخلية', 'Indoor Hall');
+  $('lblDate').textContent = t('📅 التاريخ', '📅 Date');
+  $('lblTime').textContent = t('⏰ الوقت', '⏰ Time');
+  $('bookTableBtn').textContent = t('إضافة حجز الطاولة إلى حجوزاتي ✓', 'Add Table Booking ✓');
+ 
+  $('supportPageTitle').textContent = t('الدعم والمساعدة', 'Support & Help');
+  $('supDirectTitle').textContent = t('📞 تواصل مباشر مع خدمة العملاء', '📞 Direct Customer Support');
+  $('supPhoneLabel').textContent = t('رقم الدعم والحجوزات:', 'Support & Reservations Phone:');
+  $('callSupportBtn').textContent = t('📞 اتصال', '📞 Call');
+  $('waSupportBtn').textContent = t('💬 محادثة فورية عبر واتساب', '💬 Live WhatsApp Chat');
+  $('faqTitle').textContent = t('❓ أسئلة شائعة', '❓ Frequently Asked Questions');
+  $('faq1Q').textContent = t('كيف أؤكد حجز الغرفة عبر بنكك؟', 'How do I confirm a room booking via Bankak?');
+  $('faq1A').textContent = t('اختر الغرفة وعدد الليالي، ثم حوّل ربع القيمة (25%) على حساب بنكك الظاهر وارفع صورة الإيصال مع الموافقة على الشروط.', 'Select the room & nights, transfer 25% to the shown Bankak account, upload the receipt, and agree to the terms.');
+  $('faq2Q').textContent = t('هل يُسترد العربون عند التأخر؟', 'Is the deposit refundable if I am late?');
+  $('faq2A').textContent = t('حسب شروط الفندق، مبلغ العربون (25%) لا يُسترد في حال التأخر عن موعد الحجز المحدد.', 'Per hotel policy, the 25% deposit is non-refundable in case of late arrival.');
+  $('faq3Q').textContent = t('هل حجز الطاولة في المطعم برسوم؟', 'Is there a fee for restaurant table booking?');
+  $('faq3A').textContent = t('لا، حجز الطاولة مجاني بالكامل، فقط حدد عدد الأشخاص وعدد الطاولات والموعد.', 'No, table reservations are free. Just choose guests, tables, and time.');
+  $('supFormTitle').textContent = t('✉️ أرسل استفسارك أو طلب مساعدة', '✉️ Send Your Inquiry or Help Request');
+  $('supName').placeholder = t('الاسم الكامل', 'Full name');
+  $('supPhone').placeholder = t('رقم الهاتف', 'Phone number');
+  $('topRoom').textContent = t('استفسار عن حجز غرفة', 'Room booking inquiry');
+  $('topBankak').textContent = t('مساعدة في التحويل عبر بنكك', 'Bankak transfer assistance');
+  $('topTable').textContent = t('استفسار عن حجز طاولة مطعم', 'Restaurant table inquiry');
+  $('topOther').textContent = t('ملاحظة أو شكوى أخرى', 'Other note or feedback');
+  $('supMsg').placeholder = t('اكتب رسالتك أو مشكلتك هنا...', 'Write your message or issue here...');
+  $('supSubmitBtn').textContent = t('إرسال إلى الدعم ✓', 'Send to Support ✓');
+ 
+  $('backFromCart').textContent = t('← العودة', '← Back');
+  $('clearCartBtn').textContent = t('إفراغ الحجوزات', 'Clear all');
+  $('cartTitle').textContent = t('حجوزاتي', 'My Bookings');
+  $('checkoutTitle').textContent = t('تأكيد الحجز', 'Confirm Booking');
+  $('custName').placeholder = t('الاسم الكامل', 'Full name');
+  $('custPhone').placeholder = t('رقم الهاتف', 'Phone number');
+  $('bankakTitle').textContent = t('💳 طريقة التحويل: بنكك', '💳 Transfer Method: Bankak');
+  $('bankakBadge').textContent = t('بنكك (Bankak)', 'Bankak');
+  $('bankakDesc').textContent = t('لتأكيد حجز الغرفة، يرجى تحويل ربع قيمة الحجز (25% ديبوزت) على حساب الفندق في بنكك:', 'To confirm your room booking, please transfer 25% of the booking total (quarter deposit) to the hotel Bankak account:');
+  $('acctLabel').textContent = t('رقم حساب الفندق في بنكك:', 'Hotel Bankak Account Number:');
+  $('acctOwner').textContent = t('اسم الحساب: فندق Tasty & More', 'Account Name: Tasty & More Hotel');
+  $('copyAcctBtn').textContent = t('نسخ الحساب', 'Copy Account');
+  $('confirmNumLabel').textContent = t('📱 الرقم المكتوب بعد التحويل (لإرسال الإيصال وتأكيد الحجز):', '📱 Confirmation Number (send receipt to confirm booking):');
+  $('copyPhoneBtn').textContent = t('نسخ الرقم', 'Copy Number');
+  $('txRef').placeholder = t('رقم العملية / الإشعار في بنكك (اختياري)', 'Bankak transaction / reference number (optional)');
+  $('uploadLabel').textContent = t('📎 ارفع صورة إيصال التحويل أو الإشعار لتأكيد الحجز', '📎 Upload transfer receipt / screenshot to confirm');
+  $('termsTitle').textContent = t('⚠️ الشروط والأحكام قبل تأكيد الدفع', '⚠️ Terms & Conditions Before Payment');
+  $('termsText').textContent = t('تنبيه مهم: الفلوس المدفوعة (عربون ربع القيمة 25%) لن تُسترد إذا تم التأخر عن موعد الحجز المحدد. يرجى الالتزام بالحضور في الموعد.', 'Important Notice: The paid deposit (25%) is strictly non-refundable if you arrive late for your scheduled reservation time.');
+  $('agreeLabel').textContent = t('موافق على الشروط والأحكام (الفلوس لن تُسترد إذا تم التأخر عن موعد الحجز)', 'I agree to the Terms & Conditions (deposit is non-refundable if late)');
+  $('waConfirmBtn').textContent = t('💬 إرسال تفاصيل الحجز والإيصال عبر واتساب', '💬 Send booking & receipt on WhatsApp');
+  $('custNotes').placeholder = t('ملاحظات إضافية (اختياري)', 'Additional notes (optional)');
+  $('submitOrderBtn').textContent = t('تأكيد الحجز الآن ✓', 'Confirm Booking Now ✓');
+ 
+  $('navHome').textContent = t('الرئيسية', 'Home');
+  $('navHotel').textContent = t('الفندق', 'Hotel');
+  $('navRest').textContent = t('المطعم', 'Restaurant');
+  $('navSupport').textContent = t('الدعم', 'Support');
+  $('navCart').innerHTML = t('حجوزاتي (<b id="navCartCount">0</b>)', 'Bookings (<b id="navCartCount">0</b>)');
+  $('footerText').textContent = t('© 2026 Tasty & More — فندق ومطعم (بنكك 25% • الجنيه السوداني)', '© 2026 Tasty & More — Hotel & Restaurant (Bankak 25% • SDG)');
+ 
+  renderHotel();
+  renderTableControls();
+  renderCart();
+}
+ 
+$('logoBtn').onclick = () => goView('home');
+$('supportBtn').onclick = () => goView('support');
+$('openHotelCard').onclick = () => { renderHotel(); goView('hotel'); };
+$('openRestCard').onclick = () => { renderTableControls(); goView('rest'); };
+$('cartBtn').onclick = () => { renderCart(); goView('cart'); };
+$('backFromCart').onclick = () => goView(prevView || 'home');
+$('clearCartBtn').onclick = () => {
+  cart = []; saveCart(); hasReceiptImage = false;
+  $('receiptFile').value = ''; $('receiptPreview').classList.add('hidden');
+  $('agreeTerms').checked = false;
+  renderCart();
+};
+$('langBtn').onclick = () => { lang = lang === 'ar' ? 'en' : 'ar'; localStorage.setItem('tm_lang', lang); applyLang(); };
+$('searchForm').onsubmit = e => { e.preventDefault(); runSearch($('searchInput').value); };
+ 
+['peopleInput','tablesInput','seatingArea','tableDate','tableTime'].forEach(id => {
+  $(id).addEventListener('input', renderTableControls);
+  $(id).addEventListener('change', renderTableControls);
+});
+ 
+['custName','custPhone','txRef'].forEach(id => {
+  $(id).addEventListener('input', () => renderCart());
+});
+ 
+$('copyAcctBtn').onclick = async () => {
+  try { await navigator.clipboard.writeText(BANKAK_ACCOUNT); showToast(t('تم نسخ رقم حساب بنكك ✓', 'Bankak account copied ✓')); } catch {}
+};
+$('copyPhoneBtn').onclick = async () => {
+  try { await navigator.clipboard.writeText(HOTEL_PHONE_DISPLAY); showToast(t('تم نسخ الرقم ✓', 'Number copied ✓')); } catch {}
+};
+ 
+$('receiptFile').onchange = e => {
+  const file = e.target.files?.[0];
+  if (!file){ hasReceiptImage = false; $('receiptPreview').classList.add('hidden'); return; }
+  const reader = new FileReader();
+  reader.onload = ev => {
+    hasReceiptImage = true;
+    $('receiptPreview').src = ev.target.result;
+    $('receiptPreview').classList.remove('hidden');
+    showToast(t('تم إرفاق صورة إيصال بنكك ✓', 'Bankak receipt attached ✓'));
+  };
+  reader.readAsDataURL(file);
+};
+ 
+$('waConfirmBtn').onclick = e => {
+  if (!$('agreeTerms').checked){
+    e.preventDefault();
+    alert(t('يرجى وضع علامة "موافق" على الشروط والأحكام أولاً (عدم استرداد الفلوس عند التأخر عن موعد الحجز).', 'Please check "I agree" to the Terms & Conditions first.'));
+  }
+};
+ 
+$('tableForm').onsubmit = e => {
+  e.preventDefault();
+  cart.push({
+    kind: 'table',
+    people: Math.max(1, +$('peopleInput').value || 1),
+    tables: Math.max(1, +$('tablesInput').value || 1),
+    seating: $('seatingArea').value,
+    date: $('tableDate').value,
+    time: $('tableTime').value,
+    qty: 1
+  });
+  saveCart();
+  renderCart();
+  showToast(t('تمت إضافة حجز الطاولة ✓', 'Table booking added ✓'));
+  goView('cart');
+};
+ 
+$('supportForm').onsubmit = e => {
+  e.preventDefault();
+  const name = $('supName').value.trim();
+  const topicText = $('supTopic').options[$('supTopic').selectedIndex].text;
+  const msg = $('supMsg').value.trim();
+  const waText = t(
+    `رسالة دعم - Tasty & More\nالاسم: ${name}\nالهاتف: ${$('supPhone').value.trim()}\nالموضوع: ${topicText}\nالرسالة: ${msg}`,
+    `Support Message - Tasty & More\nName: ${name}\nPhone: ${$('supPhone').value.trim()}\nTopic: ${topicText}\nMessage: ${msg}`
+  );
+  if (confirm(t(`تم تجهيز رسالتك يا ${name}. هل تود إرسالها مباشرة عبر واتساب الدعم؟`, `Your message is ready, ${name}. Send it directly via Support WhatsApp?`))){
+    window.open(`https://wa.me/${HOTEL_WHATSAPP}?text=${encodeURIComponent(waText)}`, '_blank', 'noopener');
+  }
+  $('supportForm').reset();
+  showToast(t('تم استلام طلب المساعدة ✓', 'Support request received ✓'));
+};
+ 
+$('checkoutForm').onsubmit = e => {
+  e.preventDefault();
+  const hasRooms = cart.some(x => x.kind === 'room');
+  if (hasRooms){
+    if (!$('agreeTerms').checked){
+      alert(t('يجب الضغط على "موافق" على الشروط والأحكام (أن الفلوس لن تُسترد إذا تم التأخر عن موعد الحجز) قبل تأكيد الدفع.', 'You must check "I agree" to the Terms & Conditions before confirming payment.'));
+      $('agreeTerms').focus();
+      return;
+    }
+    if (!hasReceiptImage){
+      alert(t('يرجى رفع صورة إيصال التحويل أو الإشعار من بنكك لتأكيد حجز الغرفة.', 'Please upload your Bankak transfer receipt image to confirm the room booking.'));
+      return;
+    }
+  }
+  const name = $('custName').value.trim();
+  alert(t(
+    hasRooms
+      ? `شكرًا لك يا ${name}! تم تسجيل موافقتك على الشروط واستلام الحجز وصورة إيصال بنكك بنجاح (نسخة تجريبية).`
+      : `أهلاً بك يا ${name}! تم تسجيل حجز الطاولة في Tasty & More بنجاح.`,
+    hasRooms
+      ? `Thank you, ${name}! Your agreement, booking, and Bankak receipt were received (Demo).`
+      : `Welcome, ${name}! Your table booking at Tasty & More has been recorded.`
+  ));
+  cart = []; saveCart(); hasReceiptImage = false;
+  $('checkoutForm').reset(); $('receiptPreview').classList.add('hidden');
+  $('agreeTerms').checked = false;
+  renderCart(); goView('home');
+};
+ 
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-home]')){ goView('home'); return; }
+  if (e.target.id === 'searchGoRest'){ renderTableControls(); goView('rest'); return; }
+  if (e.target.id === 'searchGoSupport'){ goView('support'); return; }
+ 
+  const nt = e.target.closest('[data-nights]');
+  if (nt){ const [id, d] = nt.dataset.nights.split(':'); roomNights[id] = +d; renderHotel(); return; }
+ 
+  const bk = e.target.closest('[data-book]');
+  if (bk){ addRoomBooking(bk.dataset.book); return; }
+ 
+  const pp = e.target.closest('[data-people]');
+  if (pp){ $('peopleInput').value = pp.dataset.people; renderTableControls(); return; }
+ 
+  const tb = e.target.closest('[data-tables]');
+  if (tb){ $('tablesInput').value = tb.dataset.tables; renderTableControls(); return; }
+ 
+  const inc = e.target.closest('[data-inc]');
+  if (inc){ cart[+inc.dataset.inc].qty += 1; saveCart(); renderCart(); return; }
+ 
+  const dec = e.target.closest('[data-dec]');
+  if (dec){ const i = +dec.dataset.dec; if (cart[i].qty > 1) cart[i].qty -= 1; else cart.splice(i, 1); saveCart(); renderCart(); return; }
+ 
+  const rem = e.target.closest('[data-rem]');
+  if (rem){ cart.splice(+rem.dataset.rem, 1); saveCart(); renderCart(); return; }
+ 
+  const nav = e.target.closest('#bottomNav [data-nav]');
+  if (nav){
+    const v = nav.dataset.nav;
+    if (v === 'hotel') renderHotel();
+    if (v === 'rest') renderTableControls();
+    if (v === 'cart') renderCart();
+    goView(v);
+  }
+});
+ 
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; $('installBtn').classList.remove('hidden'); });
+$('installBtn').onclick = async () => { if (!deferredPrompt) return; deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; $('installBtn').classList.add('hidden'); };
+ 
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')){
+  navigator.serviceWorker.register('./sw.js').catch(() => {});
+}
+ 
+applyLang();
+</script>
 </body>
 </html>
-```
